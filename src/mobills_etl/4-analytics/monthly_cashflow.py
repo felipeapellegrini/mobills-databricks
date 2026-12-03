@@ -25,6 +25,7 @@ def _source():
                         "Vestuário",
                         "Outros habitação",
                         "Outros educação",
+                        "Supermercado",
                     ]
                 )
             )
