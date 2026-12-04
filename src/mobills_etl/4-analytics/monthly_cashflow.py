@@ -14,22 +14,6 @@ _TARGET = "analytics.monthly_cashflow"
 def _source():
     trs = (
         spark.read.table(_TRANSACOES)
-        .filter(
-            ~(
-                col("conta").isin(
-                    [
-                        "Budget",
-                        "Aniversário filhos",
-                        "Mesada familia",
-                        "Farmácia e remédios",
-                        "Vestuário",
-                        "Outros habitação",
-                        "Outros educação",
-                        "Supermercado",
-                    ]
-                )
-            )
-        )
         .groupBy(["ano_mes"])
         .agg(
             sum("valor").alias("total_transacoes"),

@@ -15,22 +15,6 @@ _TARGET = "analytics.daily_cashflow"
 def _source():
     trs = (
         spark.read.table(_TRANSACOES)
-        .filter(
-            ~(
-                col("conta").isin(
-                    [
-                        "Budget",
-                        "Aniversário filhos",
-                        "Mesada familia",
-                        "Farmácia e remédios",
-                        "Vestuário",
-                        "Outros habitação",
-                        "Outros educação",
-                        "Supermercado",
-                    ]
-                )
-            )
-        )
         .groupBy(["data_transacao"])
         .agg(
             sum("valor").alias("total_transacoes"),
