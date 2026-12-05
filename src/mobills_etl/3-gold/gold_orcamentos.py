@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import round, lit, col, when
+from pyspark.sql.functions import round, lit, col, when, to_date
 from datetime import datetime
 
 _SILVER = "silver.orcamentos"
@@ -22,7 +22,7 @@ def _source():
             .otherwise(col("base_saldo")),
         )
         .select(
-            col("data").alias("data_orcamento"),
+            to_date(col("data")).alias("data_orcamento"),
             "categoria",
             "subcategoria",
             "planejado",
