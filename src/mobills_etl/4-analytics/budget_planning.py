@@ -9,15 +9,9 @@ _CATEGORIAS = "gold.categorias"
 _SNAPSHOT = "_src_budget_planning"
 _ANALYTICS = "analytics.budget_planning"
 
-_PARTITIONBY = ["agrupador", "categoria", "subcategoria"]
-
 
 @dp.materialized_view(name=_SNAPSHOT, private=True)
 def _source():
-    w_trs_avg_3m = Window.partitionBy(_PARTITIONBY).orderBy("ano_mes").rowsBetween(-4, -1)
-    w_trs_avg_6m = Window.partitionBy(_PARTITIONBY).orderBy("ano_mes").rowsBetween(-7, -1)
-    w_trs_lag_1m = Window.partitionBy(_PARTITIONBY).orderBy("ano_mes")
-
     cat = (
         spark.read.table(_CATEGORIAS)
         .filter(col("natureza") == "Despesas")
@@ -31,6 +25,18 @@ def _source():
         .groupBy(["ano_mes", "agrupador", "categoria", "subcategoria"])
         .agg(sum("valor_abs").alias("valor"))
         .select("ano_mes", "agrupador", "categoria", "subcategoria", col("valor").alias("valor_transacao"))
+    )
+
+    receitas = (
+        trs.filter((col("agrupador") == "Rendimentos"))
+        .groupBy("ano_mes")
+        .agg(sum("valor_transacao").alias("total_receitas"))
+    )
+
+    despesas = (
+        trs.filter((col("agrupador") != "Rendimentos"))
+        .groupBy("ano_mes")
+        .agg(sum("valor_transacao").alias("total_despesas"))
     )
 
     orc = spark.read.table(_ORCAMENTOS).select(
@@ -48,23 +54,32 @@ def _source():
         .orderBy("ano_mes", "agrupador", "categoria", "subcategoria")
         .join(trs, on=["ano_mes", "agrupador", "categoria", "subcategoria"], how="left")
         .join(orc, on=["ano_mes", "categoria", "subcategoria"], how="left")
-        .withColumn("media_3_meses", sum("valor_transacao").over(w_trs_avg_3m) / 3)
-        .withColumn("media_6_meses", sum("valor_transacao").over(w_trs_avg_6m) / 6)
-        .withColumn("valor_mes_anterior", lag("valor_transacao").over(w_trs_lag_1m))
+        .join(receitas, on=["ano_mes"], how="left")
+        .join(despesas, on=["ano_mes"], how="left")
+        .withColumn("valor_categoria", sum("valor_transacao").over(Window.partitionBy(["ano_mes", "categoria"])))
+        .withColumn("prc_categoria_gasto", round(col("valor_categoria") / col("total_despesas"), 4))
+        .withColumn(
+            "prc_subcategoria_gasto", round(coalesce(col("valor_transacao") / col("total_despesas"), lit(0)), 4)
+        )
+        .withColumn("prc_categoria_ganho", round(col("valor_categoria") / col("total_receitas"), 4))
+        .withColumn(
+            "prc_subcategoria_ganho", round(coalesce(col("valor_transacao") / col("total_receitas"), lit(0)), 4)
+        )
         .select(
             "ano_mes",
             "agrupador",
             "categoria",
             "subcategoria",
             coalesce("valor_transacao", lit(0)).alias("valor_mes_atual"),
-            coalesce("valor_mes_anterior", lit(0)).alias("valor_mes_anterior"),
-            coalesce("media_3_meses", lit(0)).alias("media_3_meses"),
-            coalesce("media_6_meses", lit(0)).alias("media_6_meses"),
             coalesce("valor_orcamento", lit(0)).alias("valor_orcamento"),
             coalesce("saldo_orcamento", lit(0)).alias("saldo_orcamento"),
+            "valor_categoria",
+            "prc_categoria_gasto",
+            "prc_subcategoria_gasto",
+            "prc_categoria_ganho",
+            "prc_subcategoria_ganho",
         )
     )
-
     return final_ds
 
 
