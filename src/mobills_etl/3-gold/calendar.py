@@ -23,7 +23,7 @@ def _source():
 
     _all_dates = _all_dates.select(
         explode(sequence(col("min_date"), col("max_date"), expr("INTERVAL 1 DAY"))).alias("sk_data")
-    ).withColumn("ano_mes", date_format("sk_data", "yyyy-MM-01"))
+    ).withColumn("ano_mes", to_date(date_format("sk_data", "yyyy-MM-01")))
 
     return _all_dates
 
