@@ -34,7 +34,7 @@ def _source():
     )
 
     despesas = (
-        trs.filter((col("natureza") != "Despesas"))
+        trs.filter((col("natureza") == "Despesas"))
         .groupBy("ano_mes")
         .agg(sum("valor_transacao").alias("total_despesas"))
     )
