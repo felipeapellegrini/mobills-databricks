@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import col, sum, when, lit
+from pyspark.sql.functions import col, sum, when, lit, abs
 
 _TRANSACOES = "gold.transacoes"
 _SNAPSHOT = "_src_income_outcome"
