@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import col, when, sum, coalesce, lit
+from pyspark.sql.functions import col, when, sum, coalesce, lit, abs
 
 
 _TRANSACOES = "gold.transacoes"
@@ -25,7 +25,7 @@ def _source():
             sum(when(col("subcategoria") == "Parcelados", col("futuro_vendido"))).alias("total_parcelas"),
             sum(when(col("agrupador") == "Estilo de Vida", col("valor_abs"))).alias("total_estilo_de_vida"),
             sum(when(col("natureza") == "Receitas", col("valor_abs"))).alias("total_receitas"),
-            sum(when(col("natureza") == "Despesas", col("valor_abs"))).alias("total_despesas"),
+            abs(sum(when(col("natureza") == "Despesas", col("valor")))).alias("total_despesas"),
             sum(when(col("subcategoria") == "Dividas Caras", col("valor_abs"))).alias("total_sangramento"),
         )
         .withColumn("prc_estilo_de_vida", col("total_estilo_de_vida") / col("total_salario"))
