@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import col, lit, coalesce, sum, round
+from pyspark.sql.functions import col, lit, coalesce, sum, round, abs
 from pyspark.sql.window import Window
 
 _TRANSACOES = "gold.transacoes"
@@ -23,7 +23,7 @@ def _source():
     trs = (
         spark.read.table(_TRANSACOES)
         .groupBy(["ano_mes", "natureza", "agrupador", "categoria", "subcategoria"])
-        .agg(sum("valor_abs").alias("valor"))
+        .agg(abs(sum("valor")).alias("valor"))
         .select("ano_mes", "natureza", "agrupador", "categoria", "subcategoria", col("valor").alias("valor_transacao"))
     )
 
@@ -34,7 +34,7 @@ def _source():
     )
 
     despesas = (
-        trs.filter((col("natureza") != "Despesas"))
+        trs.filter((col("natureza") == "Despesas"))
         .groupBy("ano_mes")
         .agg(sum("valor_transacao").alias("total_despesas"))
     )

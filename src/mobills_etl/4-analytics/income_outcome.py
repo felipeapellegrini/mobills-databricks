@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import col, sum, when, lit
+from pyspark.sql.functions import col, sum, when, lit, abs
 
 _TRANSACOES = "gold.transacoes"
 _SNAPSHOT = "_src_income_outcome"
@@ -13,7 +13,7 @@ def _source():
         spark.read.table(_TRANSACOES)
         .filter((col("ano_mes") >= "2026-01-01") & (col("natureza").isin(["Despesas", "Receitas"])))
         .groupBy(["ano_mes", "natureza"])
-        .agg(sum(col("valor_abs")).alias("valor_abs"))
+        .agg(abs(sum(col("valor"))).alias("valor_abs"))
         .withColumn("despesas", when(col("natureza") == "Despesas", col("valor_abs")).otherwise(lit(0)))
         .withColumn("receitas", when(col("natureza") == "Receitas", col("valor_abs")).otherwise(lit(0)))
         .groupBy("ano_mes")
