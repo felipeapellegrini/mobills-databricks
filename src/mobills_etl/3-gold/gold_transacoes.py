@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import regexp_extract, col, nullif, lit, date_format
+from pyspark.sql.functions import regexp_extract, col, nullif, lit, date_format, when, coalesce
 
 
 _CONTAS = "silver.contas"
@@ -32,6 +32,15 @@ def _snapshot():
         .withColumn("total_parcelas", nullif(regexp_extract("trs.descricao", _REGEX, 2), lit("")).cast("int"))
         .withColumn("futuro_vendido", (col("total_parcelas") - col("parcela_atual")) * col("valor_abs"))
         .withColumn("ano_mes", date_format(col("trs.data"), "yyyy-MM-01"))
+        .withColumn(
+            "natureza",
+            coalesce(
+                col("cat.natureza"),
+                when(col("trs.tipo").isin([0, 4]), lit("Despesas"))
+                .when(col("trs.tipo") == 1, lit("Receitas"))
+                .otherwise(lit("N/A")),
+            ),
+        )
         .select(
             "trs.unique_id",
             col("trs.id").alias("id"),
@@ -41,7 +50,7 @@ def _snapshot():
             "trs.situacao",
             col("ct.nome").alias("conta"),
             col("crt.nome").alias("cartao"),
-            "cat.natureza",
+            "natureza",
             "cat.categoria",
             "cat.subcategoria",
             "cat.agrupador",
