@@ -22,19 +22,19 @@ def _source():
 
     trs = (
         spark.read.table(_TRANSACOES)
-        .groupBy(["ano_mes", "agrupador", "categoria", "subcategoria"])
+        .groupBy(["ano_mes", "natureza", "agrupador", "categoria", "subcategoria"])
         .agg(sum("valor_abs").alias("valor"))
-        .select("ano_mes", "agrupador", "categoria", "subcategoria", col("valor").alias("valor_transacao"))
+        .select("ano_mes", "natureza", "agrupador", "categoria", "subcategoria", col("valor").alias("valor_transacao"))
     )
 
     receitas = (
-        trs.filter((col("agrupador") == "Rendimentos"))
+        trs.filter((col("natureza") == "Receitas"))
         .groupBy("ano_mes")
         .agg(sum("valor_transacao").alias("total_receitas"))
     )
 
     despesas = (
-        trs.filter((col("agrupador") != "Rendimentos"))
+        trs.filter((col("natureza") != "Despesas"))
         .groupBy("ano_mes")
         .agg(sum("valor_transacao").alias("total_despesas"))
     )
@@ -73,7 +73,7 @@ def _source():
             coalesce("valor_transacao", lit(0)).alias("valor_mes_atual"),
             coalesce("valor_orcamento", lit(0)).alias("valor_orcamento"),
             coalesce("saldo_orcamento", lit(0)).alias("saldo_orcamento"),
-            "valor_categoria",
+            coalesce("valor_categoria", lit(0)).alias("valor_categoria"),
             "prc_categoria_gasto",
             "prc_subcategoria_gasto",
             "prc_categoria_ganho",
