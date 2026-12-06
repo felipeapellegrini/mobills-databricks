@@ -43,7 +43,7 @@ def source():
         )
         .withColumn(
             "valor_trs",
-            when(col("agrupador") == "Sangramento", col("valor_despesas")).otherwise(
+            when(col("agrupador").isin(["Sangramento", "Compras parceladas"]), col("valor_despesas")).otherwise(
                 col("valor_despesas") + col("saldo_orcamento")
             ),
         )
