@@ -41,7 +41,12 @@ def source():
             sum("saldo_orcamento").alias("saldo_orcamento"),
             max("valor_receitas").alias("valor_receitas"),
         )
-        .withColumn("valor_trs", col("valor_despesas") + col("saldo_orcamento"))
+        .withColumn(
+            "valor_trs",
+            when(col("agrupador") == "Sangramento", col("valor_despesas")).otherwise(
+                col("valor_despesas") + col("saldo_orcamento")
+            ),
+        )
         .withColumn(
             "meta",
             when(col("agrupador") == "Estilo de Vida", lit(0.7))
