@@ -1,5 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import col, sum, abs, when, lit, coalesce
+from pyspark.sql.functions import col, sum, abs, when, lit, coalesce, max
 
 _TRANSACOES = "gold.transacoes"
 
@@ -35,6 +35,12 @@ def source():
         .agg(abs(sum("valor")).alias("valor_despesas"))
         .join(orcamento, on=["ano_mes", "agrupador"], how="outer")
         .join(receitas, on="ano_mes", how="left")
+        .groupBy("ano_mes", "agrupador")
+        .agg(
+            sum("valor_despesas").alias("valor_despesas"),
+            sum("saldo_orcamento").alias("saldo_orcamento"),
+            max("valor_receitas").alias("valor_receitas"),
+        )
         .withColumn("valor_trs", col("valor_despesas") + col("saldo_orcamento"))
         .withColumn(
             "meta",
