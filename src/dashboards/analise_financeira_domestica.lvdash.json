@@ -1654,7 +1654,7 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "ANO/MÊS"
+                  "value": "Ano/mês"
                 }
               },
               "version": 2,
@@ -1675,18 +1675,19 @@
               {
                 "name": "main_query",
                 "query": {
+                  "datasetName": "c0f2a3b4",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`control_funnel`.`etapa`",
+                      "expression": "`etapa`",
                       "name": "etapa"
                     },
                     {
-                      "expression": "MIN(`control_funnel`.`ordem`)",
+                      "expression": "MIN(`ordem`)",
                       "name": "ordem"
                     },
                     {
-                      "expression": "SUM(`control_funnel`.`valor`)",
+                      "expression": "SUM(`valor`)",
                       "name": "valor"
                     }
                   ]
@@ -1714,11 +1715,11 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "RESUMO DO MÊS"
+                  "value": "Resumo do mês"
                 }
               },
               "jsonSpec": {
-                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"datum.ordem == 1 ? datum.valor : datum.ordem == 4 ? 0 : -datum.valor\",\n      \"as\": \"delta\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"delta\",\n          \"as\": \"acumulado\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"ordem\"\n        }\n      ],\n      \"frame\": [\n        null,\n        0\n      ]\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? 0 : datum.acumulado - datum.delta\",\n      \"as\": \"inicio\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? datum.valor : datum.acumulado\",\n      \"as\": \"fim\"\n    },\n    {\n      \"calculate\": \"max(datum.inicio, datum.fim)\",\n      \"as\": \"topo\"\n    },\n    {\n      \"calculate\": \"min(datum.inicio, datum.fim)\",\n      \"as\": \"base\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 1 ? 'receita' : datum.ordem == 2 ? 'investimento' : datum.ordem == 3 ? 'despesa' : datum.valor >= 0 ? 'positivo' : 'negativo'\",\n      \"as\": \"tipo\"\n    },\n    {\n      \"calculate\": \"(datum.delta < 0 || datum.valor < 0 ? '− ' : '') + 'R$ ' + replace(format(abs(datum.valor) / 1000, '.1f'), '.', ',') + ' mil'\",\n      \"as\": \"rotulo\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"cornerRadius\": 4,\n        \"width\": {\n          \"band\": 0.6\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"inicio\",\n          \"type\": \"quantitative\",\n          \"title\": null,\n          \"axis\": {\n            \"labelExpr\": \"'R$ ' + replace(format(abs(datum.value) / 1000, '.0f'), '.', ',') + ' mil'\",\n            \"tickCount\": 5\n          }\n        },\n        \"y2\": {\n          \"field\": \"fim\"\n        },\n        \"color\": {\n          \"field\": \"tipo\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"receita\",\n              \"investimento\",\n              \"despesa\",\n              \"positivo\",\n              \"negativo\"\n            ],\n            \"range\": [\n              \"#2EA05A\",\n              \"#4A90C2\",\n              \"#D94848\",\n              \"#2EA05A\",\n              \"#D94848\"\n            ]\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"etapa\",\n            \"title\": \"ETAPA\"\n          },\n          {\n            \"field\": \"valor\",\n            \"title\": \"Valor (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 1.5,\n        \"opacity\": 0.7\n      },\n      \"encoding\": {\n        \"y\": {\n          \"datum\": 0\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo != 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"bottom\",\n        \"dy\": -6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"topo\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo == 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"top\",\n        \"dy\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"base\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    }\n  ]\n}",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"upper(substring(datum.etapa, 0, 1)) + lower(substring(datum.etapa, 1))\",\n      \"as\": \"etapa_label\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 1 ? datum.valor : datum.ordem == 4 ? 0 : -datum.valor\",\n      \"as\": \"delta\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"delta\",\n          \"as\": \"acumulado\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"ordem\"\n        }\n      ],\n      \"frame\": [\n        null,\n        0\n      ]\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? 0 : datum.acumulado - datum.delta\",\n      \"as\": \"inicio\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? datum.valor : datum.acumulado\",\n      \"as\": \"fim\"\n    },\n    {\n      \"calculate\": \"max(datum.inicio, datum.fim)\",\n      \"as\": \"topo\"\n    },\n    {\n      \"calculate\": \"min(datum.inicio, datum.fim)\",\n      \"as\": \"base\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 1 ? 'receita' : datum.ordem == 2 ? 'investimento' : datum.ordem == 3 ? 'despesa' : datum.valor >= 0 ? 'positivo' : 'negativo'\",\n      \"as\": \"tipo\"\n    },\n    {\n      \"calculate\": \"(datum.delta < 0 || datum.valor < 0 ? '− ' : '') + 'R$ ' + replace(format(abs(datum.valor) / 1000, '.1f'), '.', ',') + ' mil'\",\n      \"as\": \"rotulo\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"cornerRadius\": 4,\n        \"width\": {\n          \"band\": 0.6\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa_label\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"inicio\",\n          \"type\": \"quantitative\",\n          \"title\": null,\n          \"axis\": {\n            \"labelExpr\": \"'R$ ' + replace(format(abs(datum.value) / 1000, '.0f'), '.', ',') + ' mil'\",\n            \"tickCount\": 5\n          }\n        },\n        \"y2\": {\n          \"field\": \"fim\"\n        },\n        \"color\": {\n          \"field\": \"tipo\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"receita\",\n              \"investimento\",\n              \"despesa\",\n              \"positivo\",\n              \"negativo\"\n            ],\n            \"range\": [\n              \"#2EA05A\",\n              \"#4A90C2\",\n              \"#D94848\",\n              \"#2EA05A\",\n              \"#D94848\"\n            ]\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"etapa_label\",\n            \"title\": \"Etapa\"\n          },\n          {\n            \"field\": \"valor\",\n            \"title\": \"Valor (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 1.5,\n        \"opacity\": 0.7\n      },\n      \"encoding\": {\n        \"y\": {\n          \"datum\": 0\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo != 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"bottom\",\n        \"dy\": -6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa_label\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"topo\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo == 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"top\",\n        \"dy\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa_label\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"base\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    }\n  ]\n}",
                 "type": "vega-lite"
               },
               "version": 1,
@@ -1739,22 +1740,23 @@
               {
                 "name": "main_query",
                 "query": {
+                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`control_budget`.`ano_mes`",
+                      "expression": "`ano_mes`",
                       "name": "ano"
                     },
                     {
-                      "expression": "`control_budget`.`agrupador`",
+                      "expression": "`agrupador`",
                       "name": "agrupador"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "expression": "SUM(`despesas`)",
                       "name": "despesas"
                     },
                     {
-                      "expression": "MAX(`control_budget`.`total_receitas_mes`)",
+                      "expression": "MAX(`total_receitas_mes`)",
                       "name": "total_receitas"
                     }
                   ]
@@ -1785,11 +1787,11 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "DESPESAS POR AGRUPADOR"
+                  "value": "Despesas por agrupador"
                 }
               },
               "jsonSpec": {
-                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"row_number\",\n          \"as\": \"rn\"\n        }\n      ],\n      \"groupby\": [\n        \"ano\"\n      ]\n    },\n    {\n      \"calculate\": \"datum.rn == 1 ? datum.total_receitas : 0\",\n      \"as\": \"rec_unica\"\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"rec_unica\",\n          \"as\": \"receitas_total\"\n        },\n        {\n          \"op\": \"sum\",\n          \"field\": \"despesas\",\n          \"as\": \"despesas_total\"\n        }\n      ]\n    },\n    {\n      \"filter\": \"isValid(datum.agrupador)\"\n    },\n    {\n      \"aggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"despesas\",\n          \"as\": \"despesas\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"receitas_total\",\n          \"as\": \"receitas_total\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"despesas_total\",\n          \"as\": \"despesas_total\"\n        }\n      ],\n      \"groupby\": [\n        \"agrupador\"\n      ]\n    },\n    {\n      \"calculate\": \"datum.receitas_total > 0 ? datum.despesas / datum.receitas_total : null\",\n      \"as\": \"pct_receitas\"\n    },\n    {\n      \"calculate\": \"datum.despesas_total > 0 ? datum.despesas / datum.despesas_total : null\",\n      \"as\": \"pct_despesas\"\n    },\n    {\n      \"calculate\": \"upper(datum.agrupador)\",\n      \"as\": \"agrupador_label\"\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"type\": \"nominal\",\n      \"scale\": {\n        \"domain\": [\n          \"AGRUPADOR\",\n          \"% RECEITAS\",\n          \"% DESPESAS\"\n        ],\n        \"paddingInner\": 0.2\n      },\n      \"axis\": {\n        \"orient\": \"top\",\n        \"title\": null,\n        \"labelAngle\": 0,\n        \"labelFontSize\": 18,\n        \"labelFontWeight\": \"bold\",\n        \"ticks\": false,\n        \"domain\": false\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"AGRUPADOR\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"agrupador_label\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% RECEITAS\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"color\": {\n          \"value\": \"#2EA05A\"\n        },\n        \"fillOpacity\": {\n          \"field\": \"pct_receitas\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"range\": [\n              0.1,\n              0.75\n            ],\n            \"zero\": true\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"AGRUPADOR\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_receitas\",\n            \"title\": \"% RECEITAS\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"receitas_total\",\n            \"title\": \"Total de receitas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 15,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% RECEITAS\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"pct_receitas\",\n          \"type\": \"quantitative\",\n          \"format\": \".1%\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"AGRUPADOR\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_receitas\",\n            \"title\": \"% RECEITAS\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"receitas_total\",\n            \"title\": \"Total de receitas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 1.5,\n        \"opacity\": 0.6,\n        \"xOffset\": {\n          \"expr\": \"-bandwidth('x') * 0.1250\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% DESPESAS\",\n          \"bandPosition\": 0\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% DESPESAS\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"color\": {\n          \"value\": \"#D94848\"\n        },\n        \"fillOpacity\": {\n          \"field\": \"pct_despesas\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"range\": [\n              0.1,\n              0.75\n            ],\n            \"zero\": true\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"AGRUPADOR\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_despesas\",\n            \"title\": \"% DESPESAS\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"despesas_total\",\n            \"title\": \"Total de despesas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 15,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% DESPESAS\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"pct_despesas\",\n          \"type\": \"quantitative\",\n          \"format\": \".1%\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"AGRUPADOR\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_despesas\",\n            \"title\": \"% DESPESAS\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"despesas_total\",\n            \"title\": \"Total de despesas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    }\n  ]\n}",
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"transform\": [\n    {\n      \"window\": [\n        {\n          \"op\": \"row_number\",\n          \"as\": \"rn\"\n        }\n      ],\n      \"groupby\": [\n        \"ano\"\n      ]\n    },\n    {\n      \"calculate\": \"datum.rn == 1 ? datum.total_receitas : 0\",\n      \"as\": \"rec_unica\"\n    },\n    {\n      \"joinaggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"rec_unica\",\n          \"as\": \"receitas_total\"\n        },\n        {\n          \"op\": \"sum\",\n          \"field\": \"despesas\",\n          \"as\": \"despesas_total\"\n        }\n      ]\n    },\n    {\n      \"filter\": \"isValid(datum.agrupador)\"\n    },\n    {\n      \"aggregate\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"despesas\",\n          \"as\": \"despesas\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"receitas_total\",\n          \"as\": \"receitas_total\"\n        },\n        {\n          \"op\": \"max\",\n          \"field\": \"despesas_total\",\n          \"as\": \"despesas_total\"\n        }\n      ],\n      \"groupby\": [\n        \"agrupador\"\n      ]\n    },\n    {\n      \"calculate\": \"datum.receitas_total > 0 ? datum.despesas / datum.receitas_total : null\",\n      \"as\": \"pct_receitas\"\n    },\n    {\n      \"calculate\": \"datum.despesas_total > 0 ? datum.despesas / datum.despesas_total : null\",\n      \"as\": \"pct_despesas\"\n    },\n    {\n      \"calculate\": \"upper(substring(datum.agrupador, 0, 1)) + lower(substring(datum.agrupador, 1))\",\n      \"as\": \"agrupador_label\"\n    }\n  ],\n  \"encoding\": {\n    \"x\": {\n      \"type\": \"nominal\",\n      \"scale\": {\n        \"domain\": [\n          \"Agrupador\",\n          \"% Receitas\",\n          \"% Despesas\"\n        ],\n        \"paddingInner\": 0.2\n      },\n      \"axis\": {\n        \"orient\": \"top\",\n        \"title\": null,\n        \"labelAngle\": 0,\n        \"labelFontSize\": 18,\n        \"labelFontWeight\": \"bold\",\n        \"ticks\": false,\n        \"domain\": false\n      }\n    }\n  },\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"Agrupador\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"agrupador_label\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% Receitas\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"color\": {\n          \"value\": \"#2EA05A\"\n        },\n        \"fillOpacity\": {\n          \"field\": \"pct_receitas\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"range\": [\n              0.1,\n              0.75\n            ],\n            \"zero\": true\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"Agrupador\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_receitas\",\n            \"title\": \"% Receitas\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"receitas_total\",\n            \"title\": \"Total de receitas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 15,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% Receitas\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"pct_receitas\",\n          \"type\": \"quantitative\",\n          \"format\": \".1%\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"Agrupador\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_receitas\",\n            \"title\": \"% Receitas\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"receitas_total\",\n            \"title\": \"Total de receitas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 1.5,\n        \"opacity\": 0.6,\n        \"xOffset\": {\n          \"expr\": \"-bandwidth('x') * 0.1250\"\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% Despesas\",\n          \"bandPosition\": 0\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% Despesas\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"color\": {\n          \"value\": \"#D94848\"\n        },\n        \"fillOpacity\": {\n          \"field\": \"pct_despesas\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"range\": [\n              0.1,\n              0.75\n            ],\n            \"zero\": true\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"Agrupador\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_despesas\",\n            \"title\": \"% Despesas\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"despesas_total\",\n            \"title\": \"Total de despesas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 15,\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"datum\": \"% Despesas\"\n        },\n        \"y\": {\n          \"field\": \"agrupador\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"despesas\",\n            \"order\": \"descending\"\n          },\n          \"axis\": null,\n          \"scale\": {\n            \"paddingInner\": 0.15\n          }\n        },\n        \"text\": {\n          \"field\": \"pct_despesas\",\n          \"type\": \"quantitative\",\n          \"format\": \".1%\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"agrupador\",\n            \"title\": \"Agrupador\"\n          },\n          {\n            \"field\": \"despesas\",\n            \"title\": \"Despesas (R$)\",\n            \"format\": \",.2f\"\n          },\n          {\n            \"field\": \"pct_despesas\",\n            \"title\": \"% Despesas\",\n            \"format\": \".1%\"\n          },\n          {\n            \"field\": \"despesas_total\",\n            \"title\": \"Total de despesas do mês (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    }\n  ]\n}",
                 "type": "vega-lite"
               },
               "version": 1,
@@ -1810,33 +1812,34 @@
               {
                 "name": "main_query",
                 "query": {
+                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`control_budget`.`categoria`",
+                      "expression": "`categoria`",
                       "name": "categoria"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "expression": "SUM(`orcamento`)",
                       "name": "sum(orcamento)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "expression": "SUM(`despesas`)",
                       "name": "sum(despesas)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "expression": "SUM(`saldo_orcamento`)",
                       "name": "sum(saldo_orcamento)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`prc_receitas`)",
+                      "expression": "SUM(`prc_receitas`)",
                       "name": "sum(prc_receitas)"
                     }
                   ],
                   "orders": [
                     {
                       "direction": "DESC",
-                      "expression": "SUM(`control_budget`.`despesas`)"
+                      "expression": "SUM(`despesas`)"
                     }
                   ]
                 }
@@ -1852,11 +1855,11 @@
               "encodings": {
                 "columns": [
                   {
-                    "displayName": "CATEGORIA",
+                    "displayName": "Categoria",
                     "fieldName": "categoria"
                   },
                   {
-                    "displayName": "ORÇAMENTO",
+                    "displayName": "Orçamento",
                     "fieldName": "sum(orcamento)",
                     "format": {
                       "abbreviation": "none",
@@ -1870,7 +1873,7 @@
                     }
                   },
                   {
-                    "displayName": "DESPESAS",
+                    "displayName": "Despesas",
                     "fieldName": "sum(despesas)",
                     "format": {
                       "abbreviation": "none",
@@ -1884,7 +1887,7 @@
                     }
                   },
                   {
-                    "displayName": "SALDO ORÇAMENTO",
+                    "displayName": "Saldo orçamento",
                     "fieldName": "sum(saldo_orcamento)",
                     "format": {
                       "abbreviation": "none",
@@ -1898,7 +1901,7 @@
                     }
                   },
                   {
-                    "displayName": "% RECEITAS",
+                    "displayName": "% Receitas",
                     "fieldName": "sum(prc_receitas)",
                     "format": {
                       "decimalPlaces": {
@@ -1915,7 +1918,7 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "ORÇAMENTO POR CATEGORIA"
+                  "value": "Orçamento por categoria"
                 }
               },
               "rowsPerPage": 25,
@@ -1937,33 +1940,34 @@
               {
                 "name": "main_query",
                 "query": {
+                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`control_budget`.`subcategoria`",
+                      "expression": "`subcategoria`",
                       "name": "subcategoria"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "expression": "SUM(`orcamento`)",
                       "name": "sum(orcamento)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "expression": "SUM(`despesas`)",
                       "name": "sum(despesas)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "expression": "SUM(`saldo_orcamento`)",
                       "name": "sum(saldo_orcamento)"
                     },
                     {
-                      "expression": "SUM(`control_budget`.`prc_receitas`)",
+                      "expression": "SUM(`prc_receitas`)",
                       "name": "sum(prc_receitas)"
                     }
                   ],
                   "orders": [
                     {
                       "direction": "DESC",
-                      "expression": "SUM(`control_budget`.`despesas`)"
+                      "expression": "SUM(`despesas`)"
                     }
                   ]
                 }
@@ -1979,11 +1983,11 @@
               "encodings": {
                 "columns": [
                   {
-                    "displayName": "SUBCATEGORIA",
+                    "displayName": "Subcategoria",
                     "fieldName": "subcategoria"
                   },
                   {
-                    "displayName": "ORÇAMENTO",
+                    "displayName": "Orçamento",
                     "fieldName": "sum(orcamento)",
                     "format": {
                       "abbreviation": "none",
@@ -1997,7 +2001,7 @@
                     }
                   },
                   {
-                    "displayName": "DESPESAS",
+                    "displayName": "Despesas",
                     "fieldName": "sum(despesas)",
                     "format": {
                       "abbreviation": "none",
@@ -2011,7 +2015,7 @@
                     }
                   },
                   {
-                    "displayName": "SALDO ORÇAMENTO",
+                    "displayName": "Saldo orçamento",
                     "fieldName": "sum(saldo_orcamento)",
                     "format": {
                       "abbreviation": "none",
@@ -2025,7 +2029,7 @@
                     }
                   },
                   {
-                    "displayName": "% RECEITAS",
+                    "displayName": "% Receitas",
                     "fieldName": "sum(prc_receitas)",
                     "format": {
                       "decimalPlaces": {
@@ -2042,7 +2046,7 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "ORÇAMENTO POR SUBCATEGORIA"
+                  "value": "Orçamento por subcategoria"
                 }
               },
               "rowsPerPage": 25,
@@ -2122,39 +2126,39 @@
               "encodings": {
                 "columns": [
                   {
-                    "displayName": "DATA",
+                    "displayName": "Data",
                     "fieldName": "data_transacao"
                   },
                   {
-                    "displayName": "DESCRIÇÃO",
+                    "displayName": "Descrição",
                     "fieldName": "descricao"
                   },
                   {
-                    "displayName": "GRUPO",
+                    "displayName": "Grupo",
                     "fieldName": "agrupador"
                   },
                   {
-                    "displayName": "CATEGORIA",
+                    "displayName": "Categoria",
                     "fieldName": "categoria"
                   },
                   {
-                    "displayName": "SUBCATEGORIA",
+                    "displayName": "Subcategoria",
                     "fieldName": "subcategoria"
                   },
                   {
-                    "displayName": "CONTA",
+                    "displayName": "Conta",
                     "fieldName": "conta"
                   },
                   {
-                    "displayName": "CARTÃO",
+                    "displayName": "Cartão",
                     "fieldName": "cartao"
                   },
                   {
-                    "displayName": "SITUAÇÃO",
+                    "displayName": "Situação",
                     "fieldName": "situacao"
                   },
                   {
-                    "displayName": "VALOR",
+                    "displayName": "Valor",
                     "fieldName": "valor",
                     "format": {
                       "abbreviation": "none",
@@ -2173,7 +2177,7 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "TRANSAÇÕES"
+                  "value": "Transações"
                 }
               },
               "rowsPerPage": 25,
