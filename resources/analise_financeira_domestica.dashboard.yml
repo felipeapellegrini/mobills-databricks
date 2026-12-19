@@ -1,0 +1,8 @@
+resources:
+  dashboards:
+    analise_financeira_domestica:
+      display_name: "Analise Financeira Domestica"
+      warehouse_id: b0a35d22536afa37
+      file_path: ../src/dashboards/analise_financeira_domestica.lvdash.json
+      # as queries usam schema.tabela; o catálogo vem do target (mobills_etl em dev, mobills_prod em prod)
+      dataset_catalog: ${var.catalog}
