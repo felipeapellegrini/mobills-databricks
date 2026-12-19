@@ -13,12 +13,14 @@ def source():
 
     receitas = trs.filter(col("natureza") == "Receitas").groupBy("ano").agg(sum("valor").alias("total_receitas"))
 
-    despesas_ano = trs.filter(col("natureza") == "Despesas").groupBy("ano").agg(abs(sum("valor")).alias("despesas_ano"))
+    # despesas vêm negativas: inverte o sinal em vez de abs() para que categorias com saldo
+    # positivo (estornos) abatam do total e a soma das categorias bata com despesas_ano
+    despesas_ano = trs.filter(col("natureza") == "Despesas").groupBy("ano").agg((-sum("valor")).alias("despesas_ano"))
 
     despesas = (
         trs.filter(col("natureza") == "Despesas")
         .groupBy(["ano", "agrupador", "categoria"])
-        .agg(abs(sum("valor")).alias("despesas"))
+        .agg((-sum("valor")).alias("despesas"))
         .join(despesas_ano, on="ano")
     )
 
