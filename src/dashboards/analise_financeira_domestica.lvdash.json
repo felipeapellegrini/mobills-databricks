@@ -1670,7 +1670,7 @@
             "y": 1
           },
           "widget": {
-            "name": "funil_reuniao_v2",
+            "name": "cascata_reuniao_v2",
             "queries": [
               {
                 "name": "main_query",
@@ -1682,14 +1682,12 @@
                       "name": "etapa"
                     },
                     {
-                      "expression": "SUM(`control_funnel`.`valor`)",
-                      "name": "sum(valor)"
-                    }
-                  ],
-                  "orders": [
+                      "expression": "MIN(`control_funnel`.`ordem`)",
+                      "name": "ordem"
+                    },
                     {
-                      "direction": "ASC",
-                      "expression": "MIN(`control_funnel`.`ordem`)"
+                      "expression": "SUM(`control_funnel`.`valor`)",
+                      "name": "valor"
                     }
                   ]
                 }
@@ -1700,28 +1698,17 @@
                 "queryName": "main_query"
               },
               "encodings": {
-                "color": {
-                  "fieldName": "sum(valor)"
-                },
-                "x": {
-                  "fieldName": "etapa"
-                },
-                "y": {
-                  "fieldName": "sum(valor)",
-                  "format": {
-                    "abbreviation": "none",
-                    "currencyCode": "BRL",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "exact"
-                    },
-                    "hideGroupSeparator": false,
-                    "type": "number-currency"
+                "fields": [
+                  {
+                    "fieldName": "etapa"
                   },
-                  "scale": {
-                    "type": "quantitative"
+                  {
+                    "fieldName": "ordem"
+                  },
+                  {
+                    "fieldName": "valor"
                   }
-                }
+                ]
               },
               "frame": {
                 "showTitle": true,
@@ -1730,8 +1717,12 @@
                   "value": "RESUMO DO MÊS"
                 }
               },
+              "jsonSpec": {
+                "spec": "{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\",\n  \"width\": \"container\",\n  \"height\": \"container\",\n  \"autosize\": {\n    \"type\": \"fit\",\n    \"contains\": \"padding\"\n  },\n  \"data\": {\n    \"name\": \"databricks_query\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"datum.ordem == 1 ? datum.valor : datum.ordem == 4 ? 0 : -datum.valor\",\n      \"as\": \"delta\"\n    },\n    {\n      \"window\": [\n        {\n          \"op\": \"sum\",\n          \"field\": \"delta\",\n          \"as\": \"acumulado\"\n        }\n      ],\n      \"sort\": [\n        {\n          \"field\": \"ordem\"\n        }\n      ],\n      \"frame\": [\n        null,\n        0\n      ]\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? 0 : datum.acumulado - datum.delta\",\n      \"as\": \"inicio\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 4 ? datum.valor : datum.acumulado\",\n      \"as\": \"fim\"\n    },\n    {\n      \"calculate\": \"max(datum.inicio, datum.fim)\",\n      \"as\": \"topo\"\n    },\n    {\n      \"calculate\": \"min(datum.inicio, datum.fim)\",\n      \"as\": \"base\"\n    },\n    {\n      \"calculate\": \"datum.ordem == 1 ? 'receita' : datum.ordem == 2 ? 'investimento' : datum.ordem == 3 ? 'despesa' : datum.valor >= 0 ? 'positivo' : 'negativo'\",\n      \"as\": \"tipo\"\n    },\n    {\n      \"calculate\": \"(datum.delta < 0 || datum.valor < 0 ? '− ' : '') + 'R$ ' + replace(format(abs(datum.valor) / 1000, '.1f'), '.', ',') + ' mil'\",\n      \"as\": \"rotulo\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"bar\",\n        \"cornerRadius\": 4,\n        \"width\": {\n          \"band\": 0.6\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"inicio\",\n          \"type\": \"quantitative\",\n          \"title\": null,\n          \"axis\": {\n            \"labelExpr\": \"'R$ ' + replace(format(abs(datum.value) / 1000, '.0f'), '.', ',') + ' mil'\",\n            \"tickCount\": 5\n          }\n        },\n        \"y2\": {\n          \"field\": \"fim\"\n        },\n        \"color\": {\n          \"field\": \"tipo\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"receita\",\n              \"investimento\",\n              \"despesa\",\n              \"positivo\",\n              \"negativo\"\n            ],\n            \"range\": [\n              \"#2EA05A\",\n              \"#4A90C2\",\n              \"#D94848\",\n              \"#2EA05A\",\n              \"#D94848\"\n            ]\n          },\n          \"legend\": null\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"etapa\",\n            \"title\": \"ETAPA\"\n          },\n          {\n            \"field\": \"valor\",\n            \"title\": \"Valor (R$)\",\n            \"format\": \",.2f\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rule\",\n        \"strokeWidth\": 1.5,\n        \"opacity\": 0.7\n      },\n      \"encoding\": {\n        \"y\": {\n          \"datum\": 0\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo != 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"bottom\",\n        \"dy\": -6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"topo\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.tipo == 'negativo'\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"top\",\n        \"dy\": 6\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"etapa\",\n          \"type\": \"nominal\",\n          \"sort\": {\n            \"field\": \"ordem\",\n            \"order\": \"ascending\"\n          },\n          \"axis\": {\n            \"title\": null,\n            \"labelAngle\": 0,\n            \"labelFontSize\": 13,\n            \"labelFontWeight\": \"bold\",\n            \"ticks\": false,\n            \"labelExpr\": \"split(datum.label, ' ')\",\n            \"labelLimit\": 0,\n            \"labelLineHeight\": 15\n          }\n        },\n        \"y\": {\n          \"field\": \"base\",\n          \"type\": \"quantitative\"\n        },\n        \"text\": {\n          \"field\": \"rotulo\"\n        }\n      }\n    }\n  ]\n}",
+                "type": "vega-lite"
+              },
               "version": 1,
-              "widgetType": "funnel"
+              "widgetType": "custom-vega-viz"
             }
           }
         },
