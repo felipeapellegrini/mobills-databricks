@@ -9,7 +9,7 @@ _ANALYTICS = "analytics.yearly_balance"
 
 @dp.materialized_view(name=_SNAPSHOT, private=True)
 def source():
-    trs = spark.read.table(_TRANSACOES).withColumn("ano", date_format("data_transacao", "yyyy"))
+    trs = spark.read.table(_TRANSACOES).withColumn("ano", date_format("data_transacao", "yyyy-01-01"))
 
     receitas = trs.filter(col("natureza") == "Receitas").groupBy("ano").agg(sum("valor").alias("total_receitas"))
 
