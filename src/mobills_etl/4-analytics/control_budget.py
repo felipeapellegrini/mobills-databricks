@@ -1,0 +1,85 @@
+from pyspark import pipelines as dp
+from pyspark.sql.window import Window
+from pyspark.sql.functions import coalesce, col, greatest, lit, nullif, sum, when
+
+_TRANSACOES = "gold.transacoes"
+_ORCAMENTOS = "gold.orcamentos"
+_CATEGORIAS = "gold.categorias"
+
+_SNAPSHOT = "_src_control_budget"
+_ANALYTICS = "analytics.control_budget"
+
+# investimentos: ficam fora de todas as métricas agregadas de despesas
+_INVESTIMENTOS = "Viver o depois"
+_SEM_CATEGORIA = "Sem categoria"
+
+_KEYS = ["ano_mes", "agrupador", "categoria", "subcategoria"]
+
+
+def _sem_categoria(c):
+    return coalesce(nullif(col(c), lit("")), lit(_SEM_CATEGORIA)).alias(c)
+
+
+@dp.materialized_view(name=_SNAPSHOT, private=True)
+def _source():
+    """Orçamento x despesas por subcategoria e mês, base da página "Reunião de Controle v2".
+
+    Grão: ano_mes x agrupador x categoria x subcategoria (apenas natureza Despesas, sem "Viver o depois").
+    - saldo_orcamento nunca é negativo: max(orcamento - despesas, 0) na subcategoria; os níveis acima
+      (categoria, agrupador) são a soma dos saldos das subcategorias, então só os saldos positivos contam.
+    - prc_* usam o mesmo denominador em todas as linhas do mês, então podem ser somados por categoria/agrupador.
+    """
+    trs = spark.read.table(_TRANSACOES)
+
+    total_receitas = (
+        trs.filter(col("natureza") == "Receitas").groupBy("ano_mes").agg(sum("valor").alias("total_receitas_mes"))
+    )
+
+    # despesas vêm negativas: inverte o sinal (sem abs) para que estornos abatam do total
+    despesas = (
+        trs.filter((col("natureza") == "Despesas") & (coalesce(col("categoria"), lit("")) != _INVESTIMENTOS))
+        .select("ano_mes", *[_sem_categoria(c) for c in _KEYS[1:]], "valor")
+        .groupBy(_KEYS)
+        .agg((-sum("valor")).alias("despesas"))
+    )
+
+    cat = (
+        spark.read.table(_CATEGORIAS)
+        .filter(col("natureza") == "Despesas")
+        .select("agrupador", "categoria", "subcategoria")
+        .distinct()
+    )
+
+    orcamentos = (
+        spark.read.table(_ORCAMENTOS)
+        .filter(col("categoria") != _INVESTIMENTOS)
+        .join(cat, ["categoria", "subcategoria"], "left")
+        .select(col("data_orcamento").alias("ano_mes"), *[_sem_categoria(c) for c in _KEYS[1:]], "planejado")
+        .groupBy(_KEYS)
+        .agg(sum("planejado").alias("orcamento"))
+    )
+
+    mes = Window.partitionBy("ano_mes")
+
+    return (
+        orcamentos.join(despesas, _KEYS, "full")
+        .select(
+            *_KEYS,
+            coalesce(col("orcamento"), lit(0.0)).alias("orcamento"),
+            coalesce(col("despesas"), lit(0.0)).alias("despesas"),
+        )
+        .filter((col("orcamento") != 0) | (col("despesas") != 0))
+        # sem orçamento não há saldo (evita que um estorno sem orçamento vire "saldo")
+        .withColumn(
+            "saldo_orcamento",
+            when(col("orcamento") > 0, greatest(col("orcamento") - col("despesas"), lit(0.0))).otherwise(lit(0.0)),
+        )
+        .join(total_receitas, "ano_mes", "left")
+        .withColumn("total_despesas_mes", sum("despesas").over(mes))
+        .withColumn("prc_receitas", col("despesas") / nullif(col("total_receitas_mes"), lit(0)))
+        .withColumn("prc_despesas", col("despesas") / nullif(col("total_despesas_mes"), lit(0)))
+    )
+
+
+dp.create_streaming_table(name=_ANALYTICS)
+dp.create_auto_cdc_from_snapshot_flow(source=_SNAPSHOT, target=_ANALYTICS, keys=_KEYS, stored_as_scd_type=1)
