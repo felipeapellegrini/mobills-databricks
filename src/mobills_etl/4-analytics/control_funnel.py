@@ -2,6 +2,7 @@ from pyspark import pipelines as dp
 from pyspark.sql.functions import coalesce, col, expr, lit, sum, when
 
 _TRANSACOES = "gold.transacoes"
+_CONTROL_BUDGET = "analytics.control_budget"
 
 _SNAPSHOT = "_src_control_funnel"
 _ANALYTICS = "analytics.control_funnel"
@@ -11,22 +12,30 @@ _INVESTIMENTOS = "Viver o depois"
 
 @dp.materialized_view(name=_SNAPSHOT, private=True)
 def _source():
-    """Funil mensal da página "Reunião de Controle v2", em formato longo (uma linha por etapa).
+    """Cascata mensal da página "Reunião de Controle v2", em formato longo (uma linha por etapa).
 
     - total investimentos: apenas despesas da categoria "Viver o depois"
-    - total despesas: despesas de todas as outras categorias
+    - total despesas: despesas previstas das outras categorias (realizado + saldo do orçamento),
+      vindas do control_budget para seguir exatamente as mesmas regras de saldo
     - resultado: receitas - investimentos - despesas
     """
     trs = spark.read.table(_TRANSACOES)
-    investimento = coalesce(col("categoria"), lit("")) == _INVESTIMENTOS
-    despesa = col("natureza") == "Despesas"
+    investimento = (col("natureza") == "Despesas") & (coalesce(col("categoria"), lit("")) == _INVESTIMENTOS)
+
+    transacoes = trs.groupBy("ano_mes").agg(
+        coalesce(sum(when(col("natureza") == "Receitas", col("valor"))), lit(0.0)).alias("receitas"),
+        coalesce(-sum(when(investimento, col("valor"))), lit(0.0)).alias("investimentos"),
+    )
+
+    despesas = (
+        spark.read.table(_CONTROL_BUDGET).groupBy("ano_mes").agg(sum("despesas_previstas").alias("despesas"))
+    )
 
     mensal = (
-        trs.groupBy("ano_mes")
-        .agg(
-            coalesce(sum(when(col("natureza") == "Receitas", col("valor"))), lit(0.0)).alias("receitas"),
-            coalesce(-sum(when(despesa & investimento, col("valor"))), lit(0.0)).alias("investimentos"),
-            coalesce(-sum(when(despesa & ~investimento, col("valor"))), lit(0.0)).alias("despesas"),
+        transacoes.join(despesas, "ano_mes", "full")
+        .select(
+            "ano_mes",
+            *[coalesce(col(c), lit(0.0)).alias(c) for c in ("receitas", "investimentos", "despesas")],
         )
         .withColumn("resultado", col("receitas") - col("investimentos") - col("despesas"))
     )
