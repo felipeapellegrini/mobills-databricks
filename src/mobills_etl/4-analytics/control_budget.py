@@ -63,14 +63,16 @@ def _source():
     cat = (
         spark.read.table(_CATEGORIAS)
         .filter(col("natureza") == "Despesas")
-        .select("agrupador", "categoria", "subcategoria")
+        .select(col("agrupador").alias("agrupador_cat"), "categoria", "subcategoria")
         .distinct()
     )
 
+    # agrupador do cadastro de categorias (o mesmo das despesas); o da planilha só se a subcategoria não existir lá
     orcamentos = (
         spark.read.table(_ORCAMENTOS)
         .filter(col("categoria") != _INVESTIMENTOS)
         .join(cat, ["categoria", "subcategoria"], "left")
+        .withColumn("agrupador", coalesce(col("agrupador_cat"), col("agrupador")))
         .select(col("data_orcamento").alias("ano_mes"), *[_sem_categoria(c) for c in _KEYS[1:]], "planejado")
         .groupBy(_KEYS)
         .agg(sum("planejado").alias("orcamento"))

@@ -21,14 +21,6 @@ SOURCES = [
     },
     {
         "src": {
-            "table_name": "orcamentos",
-            "businessdate_col": "data",
-            "file_type": "csv",
-            "schema_evolution_policy": "addNewColumns",
-        }
-    },
-    {
-        "src": {
             "table_name": "contas",
             "businessdate_col": None,
             "file_type": "csv",
