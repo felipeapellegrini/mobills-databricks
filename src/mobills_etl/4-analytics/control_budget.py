@@ -30,6 +30,7 @@ def _source():
     - prc_* usam o mesmo denominador em todas as linhas do mês, então podem ser somados por categoria/agrupador.
     - saldo_orcamento só existe a partir do mês corrente: mês já fechado não terá mais gastos, então o saldo é 0.
     - despesas_previstas = despesas + saldo_orcamento (realizado + o que ainda falta gastar do orçamento).
+    - prc_receitas_ano: despesas / receitas do ano inteiro; somável dentro do ano (página anual).
     - investimentos_mes: total de "Viver o depois" no mês, repetido em todas as linhas (como total_receitas_mes);
       não entra em nenhuma métrica de despesas, serve só para exibir a linha "Total investimentos".
     """
@@ -37,6 +38,12 @@ def _source():
 
     total_receitas = (
         trs.filter(col("natureza") == "Receitas").groupBy("ano_mes").agg(sum("valor").alias("total_receitas_mes"))
+    )
+
+    total_receitas_ano = (
+        trs.filter(col("natureza") == "Receitas")
+        .groupBy(trunc("ano_mes", "year").alias("ano"))
+        .agg(sum("valor").alias("total_receitas_ano"))
     )
 
     investimentos = (
@@ -96,6 +103,10 @@ def _source():
         .withColumn("total_despesas_mes", sum("despesas").over(mes))
         .withColumn("prc_receitas", col("despesas") / nullif(col("total_receitas_mes"), lit(0)))
         .withColumn("prc_despesas", col("despesas") / nullif(col("total_despesas_mes"), lit(0)))
+        .withColumn("ano", trunc("ano_mes", "year"))
+        .join(total_receitas_ano, "ano", "left")
+        .withColumn("prc_receitas_ano", col("despesas") / nullif(col("total_receitas_ano"), lit(0)))
+        .drop("ano")
     )
 
 

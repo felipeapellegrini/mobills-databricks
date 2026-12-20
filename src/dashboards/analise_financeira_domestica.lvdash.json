@@ -988,6 +988,718 @@
       "pageType": "PAGE_TYPE_CANVAS"
     },
     {
+      "displayName": "Reunião de Controle Anual",
+      "layout": [
+        {
+          "position": {
+            "height": 1,
+            "width": 2,
+            "x": 5,
+            "y": 0
+          },
+          "widget": {
+            "name": "ano_reuniao_anual",
+            "queries": [
+              {
+                "name": "c0b1d9e7_yearly(ano_mes)",
+                "query": {
+                  "datasetName": "c0b1d9e7",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `ano_mes`)",
+                      "name": "yearly(ano_mes)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(ano_mes)_associativity"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "c0f2a3b4_yearly(ano_mes)",
+                "query": {
+                  "datasetName": "c0f2a3b4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `ano_mes`)",
+                      "name": "yearly(ano_mes)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(ano_mes)_associativity"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "fea033a4_yearly(ano_mes)",
+                "query": {
+                  "datasetName": "fea033a4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `ano_mes`)",
+                      "name": "yearly(ano_mes)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(ano_mes)_associativity"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "fields": [
+                  {
+                    "displayName": "YEARLY(ano_mes)",
+                    "fieldName": "yearly(ano_mes)",
+                    "queryName": "c0b1d9e7_yearly(ano_mes)"
+                  },
+                  {
+                    "displayName": "YEARLY(ano_mes)",
+                    "fieldName": "yearly(ano_mes)",
+                    "queryName": "c0f2a3b4_yearly(ano_mes)"
+                  },
+                  {
+                    "displayName": "YEARLY(ano_mes)",
+                    "fieldName": "yearly(ano_mes)",
+                    "queryName": "fea033a4_yearly(ano_mes)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Ano"
+                }
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "DATETIME",
+                    "values": [
+                      {
+                        "value": "now/y"
+                      }
+                    ]
+                  }
+                }
+              },
+              "version": 2,
+              "widgetType": "filter-date-picker"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 7,
+            "width": 4,
+            "x": 2,
+            "y": 1
+          },
+          "widget": {
+            "name": "cascata_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c0f2a3b4",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`etapa`",
+                      "name": "etapa"
+                    },
+                    {
+                      "expression": "MIN(`ordem`)",
+                      "name": "ordem"
+                    },
+                    {
+                      "expression": "SUM(`valor`)",
+                      "name": "valor"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "etapa"
+                  },
+                  {
+                    "fieldName": "ordem"
+                  },
+                  {
+                    "fieldName": "valor"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Resumo do ano"
+                }
+              },
+              "jsonSpec": {
+                "spec": "{\"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\", \"width\": \"container\", \"height\": \"container\", \"autosize\": {\"type\": \"fit\", \"contains\": \"padding\"}, \"data\": {\"name\": \"databricks_query\"}, \"transform\": [{\"calculate\": \"datum.ordem == 4 ? 'Resultado ano' : upper(substring(datum.etapa, 0, 1)) + lower(substring(datum.etapa, 1))\", \"as\": \"etapa_label\"}, {\"calculate\": \"datum.ordem == 1 ? datum.valor : datum.ordem == 4 ? 0 : -datum.valor\", \"as\": \"delta\"}, {\"window\": [{\"op\": \"sum\", \"field\": \"delta\", \"as\": \"acumulado\"}], \"sort\": [{\"field\": \"ordem\"}], \"frame\": [null, 0]}, {\"calculate\": \"datum.ordem == 4 ? 0 : datum.acumulado - datum.delta\", \"as\": \"inicio\"}, {\"calculate\": \"datum.ordem == 4 ? datum.valor : datum.acumulado\", \"as\": \"fim\"}, {\"calculate\": \"max(datum.inicio, datum.fim)\", \"as\": \"topo\"}, {\"calculate\": \"min(datum.inicio, datum.fim)\", \"as\": \"base\"}, {\"calculate\": \"datum.ordem == 1 ? 'receita' : datum.ordem == 2 ? 'investimento' : datum.ordem == 3 ? 'despesa' : datum.valor >= 0 ? 'positivo' : 'negativo'\", \"as\": \"tipo\"}, {\"calculate\": \"(datum.delta < 0 || datum.valor < 0 ? '− ' : '') + 'R$ ' + replace(format(abs(datum.valor) / 1000, '.1f'), '.', ',') + ' mil'\", \"as\": \"rotulo\"}], \"layer\": [{\"mark\": {\"type\": \"bar\", \"cornerRadius\": 4, \"width\": {\"band\": 0.6}}, \"encoding\": {\"x\": {\"field\": \"etapa_label\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"ascending\"}, \"axis\": {\"title\": null, \"labelAngle\": 0, \"labelFontSize\": 13, \"labelFontWeight\": \"bold\", \"ticks\": false, \"labelExpr\": \"split(datum.label, ' ')\", \"labelLimit\": 0, \"labelLineHeight\": 15}}, \"y\": {\"field\": \"inicio\", \"type\": \"quantitative\", \"title\": null, \"axis\": {\"labelExpr\": \"'R$ ' + replace(format(abs(datum.value) / 1000, '.0f'), '.', ',') + ' mil'\", \"tickCount\": 5}}, \"y2\": {\"field\": \"fim\"}, \"color\": {\"field\": \"tipo\", \"type\": \"nominal\", \"scale\": {\"domain\": [\"receita\", \"investimento\", \"despesa\", \"positivo\", \"negativo\"], \"range\": [\"#2EA05A\", \"#4A90C2\", \"#D94848\", \"#2EA05A\", \"#D94848\"]}, \"legend\": null}, \"tooltip\": [{\"field\": \"etapa_label\", \"title\": \"Etapa\"}, {\"field\": \"valor\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}]}}, {\"mark\": {\"type\": \"rule\", \"strokeWidth\": 1.5, \"opacity\": 1, \"color\": \"#FFFFFF\"}, \"encoding\": {\"y\": {\"datum\": 0}}}, {\"mark\": {\"type\": \"text\", \"fontSize\": 14, \"fontWeight\": \"bold\", \"baseline\": \"bottom\", \"dy\": -6, \"color\": \"#FFFFFF\"}, \"encoding\": {\"x\": {\"field\": \"etapa_label\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"ascending\"}, \"axis\": {\"title\": null, \"labelAngle\": 0, \"labelFontSize\": 13, \"labelFontWeight\": \"bold\", \"ticks\": false, \"labelExpr\": \"split(datum.label, ' ')\", \"labelLimit\": 0, \"labelLineHeight\": 15}}, \"y\": {\"field\": \"topo\", \"type\": \"quantitative\"}, \"text\": {\"field\": \"rotulo\"}}}]}",
+                "type": "vega-lite"
+              },
+              "version": 1,
+              "widgetType": "custom-vega-viz"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 7,
+            "width": 4,
+            "x": 6,
+            "y": 1
+          },
+          "widget": {
+            "name": "agrupador_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "c0b1d9e7",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`ano_mes`",
+                      "name": "ano"
+                    },
+                    {
+                      "expression": "`agrupador`",
+                      "name": "agrupador"
+                    },
+                    {
+                      "expression": "SUM(`despesas_previstas`)",
+                      "name": "despesas"
+                    },
+                    {
+                      "expression": "MAX(`total_receitas_mes`)",
+                      "name": "total_receitas"
+                    },
+                    {
+                      "expression": "MAX(`investimentos_mes`)",
+                      "name": "investimentos"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "ano"
+                  },
+                  {
+                    "fieldName": "agrupador"
+                  },
+                  {
+                    "fieldName": "despesas"
+                  },
+                  {
+                    "fieldName": "total_receitas"
+                  },
+                  {
+                    "fieldName": "investimentos"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Despesas por agrupador"
+                }
+              },
+              "jsonSpec": {
+                "spec": "{\"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\", \"width\": \"container\", \"height\": \"container\", \"autosize\": {\"type\": \"fit\", \"contains\": \"padding\"}, \"data\": {\"name\": \"databricks_query\"}, \"transform\": [{\"window\": [{\"op\": \"row_number\", \"as\": \"rn\"}], \"groupby\": [\"ano\"]}, {\"calculate\": \"datum.rn == 1 ? datum.total_receitas : 0\", \"as\": \"rec_unica\"}, {\"calculate\": \"datum.rn == 1 ? datum.investimentos : 0\", \"as\": \"inv_unica\"}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"rec_unica\", \"as\": \"receitas_total\"}, {\"op\": \"sum\", \"field\": \"despesas\", \"as\": \"despesas_total\"}]}, {\"calculate\": \"datum.despesas\", \"as\": \"tot\"}, {\"fold\": [\"despesas\", \"tot\", \"inv_unica\"], \"as\": [\"serie\", \"valor_serie\"]}, {\"calculate\": \"datum.serie == 'inv_unica' ? 'Total investimentos' : datum.serie == 'tot' ? 'Total despesas' : datum.agrupador\", \"as\": \"agrupador\"}, {\"calculate\": \"datum.valor_serie\", \"as\": \"despesas\"}, {\"filter\": \"isValid(datum.agrupador)\"}, {\"aggregate\": [{\"op\": \"sum\", \"field\": \"despesas\", \"as\": \"despesas\"}, {\"op\": \"max\", \"field\": \"receitas_total\", \"as\": \"receitas_total\"}, {\"op\": \"max\", \"field\": \"despesas_total\", \"as\": \"despesas_total\"}], \"groupby\": [\"agrupador\"]}, {\"filter\": \"datum.agrupador != 'Total investimentos' || datum.despesas != 0\"}, {\"calculate\": \"datum.receitas_total > 0 ? datum.despesas / datum.receitas_total : null\", \"as\": \"pct_receitas\"}, {\"calculate\": \"datum.agrupador != 'Total investimentos' && datum.despesas_total > 0 ? datum.despesas / datum.despesas_total : null\", \"as\": \"pct_despesas\"}, {\"calculate\": \"upper(substring(datum.agrupador, 0, 1)) + lower(substring(datum.agrupador, 1))\", \"as\": \"agrupador_label\"}, {\"calculate\": \"datum.agrupador == 'Total investimentos' ? -2e15 : datum.agrupador == 'Total despesas' ? -1e15 : datum.despesas\", \"as\": \"ordem\"}], \"encoding\": {\"x\": {\"type\": \"quantitative\", \"scale\": {\"domain\": [-0.5, 7.5], \"nice\": false, \"zero\": false}, \"axis\": {\"orient\": \"top\", \"title\": null, \"values\": [1.5, 4, 6], \"labelExpr\": \"datum.value == 1.5 ? 'Agrupador' : datum.value == 4 ? '% Receitas' : '% Despesas'\", \"labelAngle\": 0, \"labelFontSize\": 16, \"labelFontWeight\": \"bold\", \"labelOverlap\": false, \"labelFlush\": false, \"labelBound\": false, \"ticks\": false, \"domain\": false, \"grid\": false}}}, \"layer\": [{\"mark\": {\"type\": \"text\", \"fontSize\": 13, \"color\": \"#FFFFFF\"}, \"encoding\": {\"x\": {\"datum\": 1.5, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"text\": {\"field\": \"agrupador_label\"}}}, {\"mark\": {\"type\": \"rect\", \"cornerRadius\": 6}, \"encoding\": {\"x\": {\"datum\": 3.2, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"color\": {\"value\": \"#2EA05A\"}, \"fillOpacity\": {\"field\": \"pct_receitas\", \"type\": \"quantitative\", \"scale\": {\"range\": [0.1, 0.75], \"zero\": true}, \"legend\": null}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_receitas\", \"title\": \"% Receitas\", \"format\": \".1%\"}, {\"field\": \"receitas_total\", \"title\": \"Total de receitas do ano (R$)\", \"format\": \",.2f\"}], \"x2\": {\"datum\": 4.8}}, \"transform\": [{\"filter\": \"datum.agrupador != 'Total despesas'\"}]}, {\"mark\": {\"type\": \"rect\", \"cornerRadius\": 6}, \"encoding\": {\"x\": {\"datum\": 3.2, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"color\": {\"value\": \"#3A4651\"}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_receitas\", \"title\": \"% Receitas\", \"format\": \".1%\"}, {\"field\": \"receitas_total\", \"title\": \"Total de receitas do ano (R$)\", \"format\": \",.2f\"}], \"x2\": {\"datum\": 4.8}}, \"transform\": [{\"filter\": \"datum.agrupador == 'Total despesas'\"}]}, {\"mark\": {\"type\": \"text\", \"fontSize\": 15, \"color\": \"#FFFFFF\"}, \"encoding\": {\"x\": {\"datum\": 4, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"text\": {\"field\": \"pct_receitas\", \"type\": \"quantitative\", \"format\": \".1%\"}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_receitas\", \"title\": \"% Receitas\", \"format\": \".1%\"}, {\"field\": \"receitas_total\", \"title\": \"Total de receitas do ano (R$)\", \"format\": \",.2f\"}]}}, {\"mark\": {\"type\": \"rule\", \"strokeWidth\": 1.5, \"opacity\": 1, \"color\": \"#FFFFFF\"}, \"encoding\": {\"x\": {\"datum\": 5, \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"rect\", \"cornerRadius\": 6}, \"encoding\": {\"x\": {\"datum\": 5.2, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"color\": {\"value\": \"#D94848\"}, \"fillOpacity\": {\"field\": \"pct_despesas\", \"type\": \"quantitative\", \"scale\": {\"range\": [0.1, 0.75], \"zero\": true}, \"legend\": null}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_despesas\", \"title\": \"% Despesas\", \"format\": \".1%\"}, {\"field\": \"despesas_total\", \"title\": \"Total de despesas do ano (R$)\", \"format\": \",.2f\"}], \"x2\": {\"datum\": 6.8}}, \"transform\": [{\"filter\": \"isValid(datum.pct_despesas)\"}, {\"filter\": \"datum.agrupador != 'Total despesas'\"}]}, {\"mark\": {\"type\": \"rect\", \"cornerRadius\": 6}, \"encoding\": {\"x\": {\"datum\": 5.2, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"color\": {\"value\": \"#3A4651\"}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_despesas\", \"title\": \"% Despesas\", \"format\": \".1%\"}, {\"field\": \"despesas_total\", \"title\": \"Total de despesas do ano (R$)\", \"format\": \",.2f\"}], \"x2\": {\"datum\": 6.8}}, \"transform\": [{\"filter\": \"isValid(datum.pct_despesas)\"}, {\"filter\": \"datum.agrupador == 'Total despesas'\"}]}, {\"mark\": {\"type\": \"text\", \"fontSize\": 15, \"color\": \"#FFFFFF\"}, \"encoding\": {\"x\": {\"datum\": 6, \"type\": \"quantitative\"}, \"y\": {\"field\": \"agrupador\", \"type\": \"nominal\", \"sort\": {\"field\": \"ordem\", \"order\": \"descending\"}, \"axis\": null, \"scale\": {\"paddingInner\": 0.15}}, \"text\": {\"field\": \"pct_despesas\", \"type\": \"quantitative\", \"format\": \".1%\"}, \"tooltip\": [{\"field\": \"agrupador\", \"title\": \"Agrupador\"}, {\"field\": \"despesas\", \"title\": \"Valor (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct_despesas\", \"title\": \"% Despesas\", \"format\": \".1%\"}, {\"field\": \"despesas_total\", \"title\": \"Total de despesas do ano (R$)\", \"format\": \",.2f\"}]}, \"transform\": [{\"filter\": \"isValid(datum.pct_despesas)\"}]}], \"view\": {\"stroke\": null}}",
+                "type": "vega-lite"
+              },
+              "version": 1,
+              "widgetType": "custom-vega-viz"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 2,
+            "x": 0,
+            "y": 9
+          },
+          "widget": {
+            "name": "agrupadores_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`categorias`.`agrupador`",
+                      "name": "categorias__agrupador"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`despesas_previstas`)",
+                      "name": "sum(control_budget__despesas_previstas)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`categorias`.`natureza` IN ('Despesas')"
+                    },
+                    {
+                      "expression": "`categorias`.`agrupador` NOT IN ('Viver o depois')"
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "SUM(`control_budget`.`despesas_previstas`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "bandedRows": {
+                "enabled": true
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Agrupador",
+                    "fieldName": "categorias__agrupador"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Agrupadores"
+                }
+              },
+              "rowsPerPage": 10,
+              "version": 2,
+              "widgetType": "table"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 8,
+            "width": 5,
+            "x": 2,
+            "y": 8
+          },
+          "widget": {
+            "name": "categorias_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`categorias`.`categoria`",
+                      "name": "categorias__categoria"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "name": "sum(control_budget__orcamento)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "name": "sum(control_budget__despesas)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "name": "sum(control_budget__saldo_orcamento)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`prc_receitas_ano`)",
+                      "name": "sum(control_budget__prc_receitas_ano)"
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "SUM(`control_budget`.`despesas`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "bandedRows": {
+                "enabled": true
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Categoria",
+                    "fieldName": "categorias__categoria"
+                  },
+                  {
+                    "displayName": "Orçamento",
+                    "fieldName": "sum(control_budget__orcamento)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "Despesas",
+                    "fieldName": "sum(control_budget__despesas)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "Saldo orçamento",
+                    "fieldName": "sum(control_budget__saldo_orcamento)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "% Receitas",
+                    "fieldName": "sum(control_budget__prc_receitas_ano)",
+                    "format": {
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": true,
+                      "type": "number-percent"
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Orçamento por categoria"
+                }
+              },
+              "rowsPerPage": 10,
+              "version": 2,
+              "widgetType": "table"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 8,
+            "width": 5,
+            "x": 7,
+            "y": 8
+          },
+          "widget": {
+            "name": "subcategorias_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`categorias`.`subcategoria`",
+                      "name": "categorias__subcategoria"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "name": "sum(control_budget__orcamento)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "name": "sum(control_budget__despesas)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "name": "sum(control_budget__saldo_orcamento)"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`prc_receitas_ano`)",
+                      "name": "sum(control_budget__prc_receitas_ano)"
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "SUM(`control_budget`.`despesas`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "bandedRows": {
+                "enabled": true
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Subcategoria",
+                    "fieldName": "categorias__subcategoria"
+                  },
+                  {
+                    "displayName": "Orçamento",
+                    "fieldName": "sum(control_budget__orcamento)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "Despesas",
+                    "fieldName": "sum(control_budget__despesas)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "Saldo orçamento",
+                    "fieldName": "sum(control_budget__saldo_orcamento)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  },
+                  {
+                    "displayName": "% Receitas",
+                    "fieldName": "sum(control_budget__prc_receitas_ano)",
+                    "format": {
+                      "decimalPlaces": {
+                        "places": 1,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": true,
+                      "type": "number-percent"
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Orçamento por subcategoria"
+                }
+              },
+              "rowsPerPage": 10,
+              "version": 2,
+              "widgetType": "table"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 10,
+            "width": 12,
+            "x": 0,
+            "y": 16
+          },
+          "widget": {
+            "name": "transacoes_reuniao_anual",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": true,
+                  "fields": [
+                    {
+                      "expression": "`transacoes`.`data_transacao`",
+                      "name": "data_transacao"
+                    },
+                    {
+                      "expression": "`transacoes`.`descricao`",
+                      "name": "descricao"
+                    },
+                    {
+                      "expression": "`transacoes`.`agrupador`",
+                      "name": "agrupador"
+                    },
+                    {
+                      "expression": "`transacoes`.`categoria`",
+                      "name": "categoria"
+                    },
+                    {
+                      "expression": "`transacoes`.`subcategoria`",
+                      "name": "subcategoria"
+                    },
+                    {
+                      "expression": "`transacoes`.`conta`",
+                      "name": "conta"
+                    },
+                    {
+                      "expression": "`transacoes`.`cartao`",
+                      "name": "cartao"
+                    },
+                    {
+                      "expression": "`transacoes`.`situacao`",
+                      "name": "situacao"
+                    },
+                    {
+                      "expression": "`transacoes`.`valor`",
+                      "name": "valor"
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "`transacoes`.`data_transacao`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "bandedRows": {
+                "enabled": true
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Data",
+                    "fieldName": "data_transacao"
+                  },
+                  {
+                    "displayName": "Descrição",
+                    "fieldName": "descricao"
+                  },
+                  {
+                    "displayName": "Grupo",
+                    "fieldName": "agrupador"
+                  },
+                  {
+                    "displayName": "Categoria",
+                    "fieldName": "categoria"
+                  },
+                  {
+                    "displayName": "Subcategoria",
+                    "fieldName": "subcategoria"
+                  },
+                  {
+                    "displayName": "Conta",
+                    "fieldName": "conta"
+                  },
+                  {
+                    "displayName": "Cartão",
+                    "fieldName": "cartao"
+                  },
+                  {
+                    "displayName": "Situação",
+                    "fieldName": "situacao"
+                  },
+                  {
+                    "displayName": "Valor",
+                    "fieldName": "valor",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Transações"
+                }
+              },
+              "rowsPerPage": 15,
+              "version": 2,
+              "widgetType": "table"
+            }
+          }
+        }
+      ],
+      "layoutVersion": "GRID_V1",
+      "name": "a7e3c5b1",
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
       "displayName": "Principais Indicadores",
       "layout": [
         {
