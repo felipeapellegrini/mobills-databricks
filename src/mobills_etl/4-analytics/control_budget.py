@@ -1,6 +1,6 @@
 from pyspark import pipelines as dp
 from pyspark.sql.window import Window
-from pyspark.sql.functions import coalesce, col, greatest, lit, nullif, sum, when
+from pyspark.sql.functions import coalesce, col, current_date, greatest, lit, nullif, sum, trunc, when
 
 _TRANSACOES = "gold.transacoes"
 _ORCAMENTOS = "gold.orcamentos"
@@ -28,6 +28,8 @@ def _source():
     - saldo_orcamento nunca é negativo: max(orcamento - despesas, 0) na subcategoria; os níveis acima
       (categoria, agrupador) são a soma dos saldos das subcategorias, então só os saldos positivos contam.
     - prc_* usam o mesmo denominador em todas as linhas do mês, então podem ser somados por categoria/agrupador.
+    - saldo_orcamento só existe a partir do mês corrente: mês já fechado não terá mais gastos, então o saldo é 0.
+    - despesas_previstas = despesas + saldo_orcamento (realizado + o que ainda falta gastar do orçamento).
     """
     trs = spark.read.table(_TRANSACOES)
 
@@ -69,11 +71,17 @@ def _source():
             coalesce(col("despesas"), lit(0.0)).alias("despesas"),
         )
         .filter((col("orcamento") != 0) | (col("despesas") != 0))
-        # sem orçamento não há saldo (evita que um estorno sem orçamento vire "saldo")
+        # sem orçamento não há saldo (evita que um estorno sem orçamento vire "saldo");
+        # mês fechado não terá mais gastos, então o saldo dele é 0
         .withColumn(
             "saldo_orcamento",
-            when(col("orcamento") > 0, greatest(col("orcamento") - col("despesas"), lit(0.0))).otherwise(lit(0.0)),
+            when(
+                (col("orcamento") > 0) & (col("ano_mes") >= trunc(current_date(), "MM")),
+                greatest(col("orcamento") - col("despesas"), lit(0.0)),
+            ).otherwise(lit(0.0)),
         )
+        # o que já foi gasto + o que ainda está orçado (saldo) = despesa prevista para o mês
+        .withColumn("despesas_previstas", col("despesas") + col("saldo_orcamento"))
         .join(total_receitas, "ano_mes", "left")
         .withColumn("total_despesas_mes", sum("despesas").over(mes))
         .withColumn("prc_receitas", col("despesas") / nullif(col("total_receitas_mes"), lit(0)))
