@@ -1966,26 +1966,43 @@
         {
           "position": {
             "height": 1,
-            "width": 4,
-            "x": 0,
+            "width": 2,
+            "x": 5,
             "y": 0
           },
           "widget": {
-            "name": "intervalo-de-data",
+            "name": "ano_fluxos_caixa",
             "queries": [
               {
-                "name": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/01f18ab5468c19d493fdaa3ce0d58ba7_monthly(sk_data)",
+                "name": "603ddc86_yearly(sk_data)",
                 "query": {
                   "datasetName": "603ddc86",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "DATE_TRUNC(\"MONTH\", `sk_data`)",
-                      "name": "monthly(sk_data)"
+                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
+                      "name": "yearly(sk_data)"
                     },
                     {
                       "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "monthly(sk_data)_associativity"
+                      "name": "yearly(sk_data)_associativity"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "6bacba83_yearly(sk_data)",
+                "query": {
+                  "datasetName": "6bacba83",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
+                      "name": "yearly(sk_data)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(sk_data)_associativity"
                     }
                   ]
                 }
@@ -1995,9 +2012,14 @@
               "encodings": {
                 "fields": [
                   {
-                    "displayName": "MONTHLY(sk_data)",
-                    "fieldName": "monthly(sk_data)",
-                    "queryName": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/01f18ab5468c19d493fdaa3ce0d58ba7_monthly(sk_data)"
+                    "displayName": "YEARLY(sk_data)",
+                    "fieldName": "yearly(sk_data)",
+                    "queryName": "603ddc86_yearly(sk_data)"
+                  },
+                  {
+                    "displayName": "YEARLY(sk_data)",
+                    "fieldName": "yearly(sk_data)",
+                    "queryName": "6bacba83_yearly(sk_data)"
                   }
                 ]
               },
@@ -2005,19 +2027,23 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "Intervalo de Data"
+                  "value": "Ano"
                 }
               },
               "selection": {
                 "defaultSelection": {
-                  "operator": {
-                    "args": [],
-                    "operator": "AND"
+                  "values": {
+                    "dataType": "DATETIME",
+                    "values": [
+                      {
+                        "value": "now/y"
+                      }
+                    ]
                   }
                 }
               },
               "version": 2,
-              "widgetType": "filter-date-range-picker"
+              "widgetType": "filter-date-picker"
             }
           }
         },
