@@ -530,10 +530,10 @@
         },
         {
           "position": {
-            "height": 5,
+            "height": 6,
             "width": 2,
             "x": 0,
-            "y": 8
+            "y": 9
           },
           "widget": {
             "name": "agrupadores_reuniao_v2",
@@ -546,6 +546,10 @@
                     {
                       "expression": "`categorias`.`agrupador`",
                       "name": "categorias__agrupador"
+                    },
+                    {
+                      "expression": "SUM(`control_budget`.`despesas_previstas`)",
+                      "name": "sum(control_budget__despesas_previstas)"
                     }
                   ],
                   "filters": [
@@ -558,8 +562,8 @@
                   ],
                   "orders": [
                     {
-                      "direction": "ASC",
-                      "expression": "`categorias`.`agrupador`"
+                      "direction": "DESC",
+                      "expression": "SUM(`control_budget`.`despesas_previstas`)"
                     }
                   ]
                 }
