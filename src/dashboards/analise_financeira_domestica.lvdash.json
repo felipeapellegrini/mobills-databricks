@@ -400,6 +400,86 @@
         {
           "position": {
             "height": 7,
+            "width": 2,
+            "x": 10,
+            "y": 1
+          },
+          "widget": {
+            "name": "saldo_faturas_reuniao",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "`account_balance`.`cartao`",
+                      "name": "account_balance__cartao"
+                    },
+                    {
+                      "expression": "AVG(`account_balance`.`saldo_cartao`)",
+                      "name": "avg(account_balance__saldo_cartao)"
+                    }
+                  ],
+                  "filters": [
+                    {
+                      "expression": "`account_balance`.`cartao` IS NOT NULL"
+                    }
+                  ],
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "AVG(`account_balance`.`saldo_cartao`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "bandedRows": {
+                "enabled": true
+              },
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "displayName": "Cartão",
+                    "fieldName": "account_balance__cartao",
+                    "useForSearch": false
+                  },
+                  {
+                    "displayName": "Saldo",
+                    "fieldName": "avg(account_balance__saldo_cartao)",
+                    "format": {
+                      "abbreviation": "none",
+                      "currencyCode": "BRL",
+                      "decimalPlaces": {
+                        "places": 2,
+                        "type": "exact"
+                      },
+                      "hideGroupSeparator": false,
+                      "type": "number-currency"
+                    }
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Saldo das faturas"
+                }
+              },
+              "version": 2,
+              "widgetType": "table"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 7,
             "width": 4,
             "x": 2,
             "y": 1
