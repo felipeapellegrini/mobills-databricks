@@ -34,6 +34,8 @@ def _source():
 
     orc = (
         spark.read.table(_ORCAMENTO)
+        # agrupador vem do cadastro de categorias (inner join), não da planilha
+        .drop("agrupador")
         .join(cat, ["categoria", "subcategoria"], "inner")
         .groupBy("data_orcamento", "agrupador")
         .agg(
