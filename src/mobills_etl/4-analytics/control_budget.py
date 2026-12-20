@@ -30,11 +30,19 @@ def _source():
     - prc_* usam o mesmo denominador em todas as linhas do mês, então podem ser somados por categoria/agrupador.
     - saldo_orcamento só existe a partir do mês corrente: mês já fechado não terá mais gastos, então o saldo é 0.
     - despesas_previstas = despesas + saldo_orcamento (realizado + o que ainda falta gastar do orçamento).
+    - investimentos_mes: total de "Viver o depois" no mês, repetido em todas as linhas (como total_receitas_mes);
+      não entra em nenhuma métrica de despesas, serve só para exibir a linha "Total investimentos".
     """
     trs = spark.read.table(_TRANSACOES)
 
     total_receitas = (
         trs.filter(col("natureza") == "Receitas").groupBy("ano_mes").agg(sum("valor").alias("total_receitas_mes"))
+    )
+
+    investimentos = (
+        trs.filter((col("natureza") == "Despesas") & (col("categoria") == _INVESTIMENTOS))
+        .groupBy("ano_mes")
+        .agg((-sum("valor")).alias("investimentos_mes"))
     )
 
     # despesas vêm negativas: inverte o sinal (sem abs) para que estornos abatam do total
@@ -83,6 +91,8 @@ def _source():
         # o que já foi gasto + o que ainda está orçado (saldo) = despesa prevista para o mês
         .withColumn("despesas_previstas", col("despesas") + col("saldo_orcamento"))
         .join(total_receitas, "ano_mes", "left")
+        .join(investimentos, "ano_mes", "left")
+        .withColumn("investimentos_mes", coalesce(col("investimentos_mes"), lit(0.0)))
         .withColumn("total_despesas_mes", sum("despesas").over(mes))
         .withColumn("prc_receitas", col("despesas") / nullif(col("total_receitas_mes"), lit(0)))
         .withColumn("prc_despesas", col("despesas") / nullif(col("total_despesas_mes"), lit(0)))
