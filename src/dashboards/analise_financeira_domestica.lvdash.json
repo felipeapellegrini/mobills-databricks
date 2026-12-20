@@ -162,27 +162,6 @@
             "name": "count"
           }
         ],
-        "source": "analytics.budget_planning",
-        "version": "1.1"
-      },
-      "displayName": "budget_planning",
-      "name": "67af2133"
-    },
-    {
-      "config": {
-        "dimensions": [
-          {
-            "expr": "source.*"
-          }
-        ],
-        "measures": [
-          {
-            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
-            "displayName": "Count",
-            "expr": "COUNT(*)",
-            "name": "count"
-          }
-        ],
         "source": "gold.categorias",
         "version": "1.1"
       },
@@ -230,27 +209,6 @@
       },
       "displayName": "main_kpis",
       "name": "fe24061b"
-    },
-    {
-      "config": {
-        "dimensions": [
-          {
-            "expr": "source.*"
-          }
-        ],
-        "measures": [
-          {
-            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
-            "displayName": "Count",
-            "expr": "COUNT(*)",
-            "name": "count"
-          }
-        ],
-        "source": "analytics.goal_kpi",
-        "version": "1.1"
-      },
-      "displayName": "goal_kpi",
-      "name": "c4b6aed9"
     },
     {
       "config": {
@@ -319,1254 +277,6 @@
   "pages": [
     {
       "displayName": "Reunião de Controle",
-      "layout": [
-        {
-          "position": {
-            "height": 1,
-            "width": 2,
-            "x": 2,
-            "y": 0
-          },
-          "widget": {
-            "name": "grupo",
-            "queries": [
-              {
-                "name": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/4be70ae0389a490eb86c4d62d81157f7_agrupador",
-                "query": {
-                  "datasetName": "1300597b",
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "`agrupador`",
-                      "name": "agrupador"
-                    },
-                    {
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "agrupador_associativity"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "encodings": {
-                "fields": [
-                  {
-                    "fieldName": "agrupador",
-                    "queryName": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/4be70ae0389a490eb86c4d62d81157f7_agrupador"
-                  }
-                ]
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Grupo"
-                }
-              },
-              "version": 2,
-              "widgetType": "filter-single-select"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 1,
-            "width": 2,
-            "x": 4,
-            "y": 0
-          },
-          "widget": {
-            "name": "categoria",
-            "queries": [
-              {
-                "name": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/4be70ae0389a490eb86c4d62d81157f7_categoria",
-                "query": {
-                  "datasetName": "1300597b",
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "`categoria`",
-                      "name": "categoria"
-                    },
-                    {
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "categoria_associativity"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "encodings": {
-                "fields": [
-                  {
-                    "fieldName": "categoria",
-                    "queryName": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/4be70ae0389a490eb86c4d62d81157f7_categoria"
-                  }
-                ]
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Categoria"
-                }
-              },
-              "version": 2,
-              "widgetType": "filter-single-select"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 1,
-            "width": 2,
-            "x": 0,
-            "y": 0
-          },
-          "widget": {
-            "name": "c6492438",
-            "queries": [
-              {
-                "name": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/01f18ab6056c1524b588e7431d72fa93_monthly(sk_data)",
-                "query": {
-                  "datasetName": "6bacba83",
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "DATE_TRUNC(\"MONTH\", `sk_data`)",
-                      "name": "monthly(sk_data)"
-                    },
-                    {
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "monthly(sk_data)_associativity"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "encodings": {
-                "fields": [
-                  {
-                    "displayName": "MONTHLY(sk_data)",
-                    "fieldName": "monthly(sk_data)",
-                    "queryName": "dashboards/01f18ab2cadb186c9cd99c784b4fb8ee/datasets/01f18ab6056c1524b588e7431d72fa93_monthly(sk_data)"
-                  }
-                ]
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Mês"
-                }
-              },
-              "selection": {
-                "defaultSelection": {
-                  "values": {
-                    "dataType": "DATETIME",
-                    "values": [
-                      {
-                        "value": "now/M"
-                      }
-                    ]
-                  }
-                }
-              },
-              "version": 2,
-              "widgetType": "filter-date-picker"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 8,
-            "width": 6,
-            "x": 6,
-            "y": 7
-          },
-          "widget": {
-            "name": "subcategorias",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "`categorias`.`subcategoria`",
-                      "name": "categorias__subcategoria"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`valor_orcamento`)",
-                      "name": "sum(budget_planning__valor_orcamento)"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`valor_mes_atual`)",
-                      "name": "sum(budget_planning__valor_mes_atual)"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`saldo_orcamento`)",
-                      "name": "sum(budget_planning__saldo_orcamento)"
-                    },
-                    {
-                      "expression": "MAX(`budget_planning`.`prc_subcategoria_gasto`)",
-                      "name": "max(budget_planning__prc_subcategoria_gasto)"
-                    },
-                    {
-                      "expression": "MAX(`budget_planning`.`prc_subcategoria_ganho`)",
-                      "name": "max(budget_planning__prc_subcategoria_ganho)"
-                    }
-                  ],
-                  "orders": [
-                    {
-                      "direction": "DESC",
-                      "expression": "MAX(`budget_planning`.`prc_subcategoria_ganho`)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "bandedRows": {
-                "enabled": true
-              },
-              "data": {
-                "queryName": "main_query"
-              },
-              "displayRowNumbers": true,
-              "encodings": {
-                "columns": [
-                  {
-                    "columnWidth": 271,
-                    "displayName": "Subcategoria",
-                    "fieldName": "categorias__subcategoria"
-                  },
-                  {
-                    "columnWidth": 114,
-                    "displayName": "Orçamento",
-                    "fieldName": "sum(budget_planning__valor_orcamento)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "columnWidth": 114,
-                    "displayName": "Valor Atual",
-                    "fieldName": "sum(budget_planning__valor_mes_atual)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "columnWidth": 94,
-                    "displayName": "Saldo",
-                    "fieldName": "sum(budget_planning__saldo_orcamento)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "columnWidth": 106,
-                    "displayName": "% Despesas",
-                    "fieldName": "max(budget_planning__prc_subcategoria_gasto)",
-                    "format": {
-                      "decimalPlaces": {
-                        "places": 0,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": true,
-                      "type": "number-percent"
-                    }
-                  },
-                  {
-                    "columnWidth": 132,
-                    "displayName": "% Receitas",
-                    "fieldName": "max(budget_planning__prc_subcategoria_ganho)",
-                    "format": {
-                      "decimalPlaces": {
-                        "places": 0,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": true,
-                      "type": "number-percent"
-                    }
-                  }
-                ],
-                "rowOrder": [
-                  {
-                    "by": "column-reversed",
-                    "field": {
-                      "index": 5
-                    }
-                  }
-                ]
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Subcategorias"
-                }
-              },
-              "rowsPerPage": 10,
-              "version": 2,
-              "widgetType": "table"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 8,
-            "width": 6,
-            "x": 0,
-            "y": 7
-          },
-          "widget": {
-            "name": "e4af78a6",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "`categorias`.`categoria`",
-                      "name": "categorias__categoria"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`valor_orcamento`)",
-                      "name": "sum(budget_planning__valor_orcamento)"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`valor_mes_atual`)",
-                      "name": "sum(budget_planning__valor_mes_atual)"
-                    },
-                    {
-                      "expression": "SUM(`budget_planning`.`saldo_orcamento`)",
-                      "name": "sum(budget_planning__saldo_orcamento)"
-                    },
-                    {
-                      "expression": "MAX(`budget_planning`.`prc_categoria_gasto`)",
-                      "name": "max(budget_planning__prc_categoria_gasto)"
-                    },
-                    {
-                      "expression": "MAX(`budget_planning`.`prc_categoria_ganho`)",
-                      "name": "max(budget_planning__prc_categoria_ganho)"
-                    }
-                  ],
-                  "orders": [
-                    {
-                      "direction": "DESC",
-                      "expression": "MAX(`budget_planning`.`prc_categoria_ganho`)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "bandedRows": {
-                "enabled": true
-              },
-              "data": {
-                "queryName": "main_query"
-              },
-              "displayRowNumbers": true,
-              "encodings": {
-                "columns": [
-                  {
-                    "displayName": "Grupo",
-                    "fieldName": "categorias__categoria"
-                  },
-                  {
-                    "displayName": "Orçamento",
-                    "fieldName": "sum(budget_planning__valor_orcamento)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "displayName": "Valor Atual",
-                    "fieldName": "sum(budget_planning__valor_mes_atual)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "columnWidth": 116,
-                    "displayName": "Saldo",
-                    "fieldName": "sum(budget_planning__saldo_orcamento)",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  },
-                  {
-                    "columnWidth": 113,
-                    "displayName": "% Despesas",
-                    "fieldName": "max(budget_planning__prc_categoria_gasto)",
-                    "format": {
-                      "decimalPlaces": {
-                        "places": 0,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": true,
-                      "type": "number-percent"
-                    }
-                  },
-                  {
-                    "displayName": "% Receitas",
-                    "fieldName": "max(budget_planning__prc_categoria_ganho)",
-                    "format": {
-                      "decimalPlaces": {
-                        "places": 0,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": true,
-                      "type": "number-percent"
-                    }
-                  }
-                ],
-                "rowOrder": [
-                  {
-                    "by": "column-reversed",
-                    "field": {
-                      "index": 5
-                    }
-                  }
-                ]
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Orçado x Realizado - Agrupado"
-                }
-              },
-              "rowsPerPage": 10,
-              "version": 2,
-              "widgetType": "table"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 13,
-            "width": 12,
-            "x": 0,
-            "y": 15
-          },
-          "widget": {
-            "name": "bbe2b22b",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": true,
-                  "fields": [
-                    {
-                      "expression": "`month__calendar`.`sk_data`",
-                      "name": "month__calendar__sk_data"
-                    },
-                    {
-                      "expression": "`transacoes`.`descricao`",
-                      "name": "transacoes__descricao"
-                    },
-                    {
-                      "expression": "`transacoes`.`agrupador`",
-                      "name": "transacoes__agrupador"
-                    },
-                    {
-                      "expression": "`transacoes`.`categoria`",
-                      "name": "transacoes__categoria"
-                    },
-                    {
-                      "expression": "`transacoes`.`subcategoria`",
-                      "name": "transacoes__subcategoria"
-                    },
-                    {
-                      "expression": "`transacoes`.`conta`",
-                      "name": "transacoes__conta"
-                    },
-                    {
-                      "expression": "`transacoes`.`cartao`",
-                      "name": "transacoes__cartao"
-                    },
-                    {
-                      "expression": "`transacoes`.`situacao`",
-                      "name": "transacoes__situacao"
-                    },
-                    {
-                      "expression": "`transacoes`.`valor_abs`",
-                      "name": "transacoes__valor_abs"
-                    }
-                  ],
-                  "orders": [
-                    {
-                      "direction": "ASC",
-                      "expression": "`month__calendar`.`sk_data`"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "bandedRows": {
-                "enabled": true
-              },
-              "data": {
-                "queryName": "main_query"
-              },
-              "displayRowNumbers": true,
-              "encodings": {
-                "columns": [
-                  {
-                    "displayName": "Data",
-                    "fieldName": "month__calendar__sk_data"
-                  },
-                  {
-                    "displayName": "Descrição",
-                    "fieldName": "transacoes__descricao",
-                    "useForSearch": true
-                  },
-                  {
-                    "displayName": "Grupo",
-                    "fieldName": "transacoes__agrupador"
-                  },
-                  {
-                    "displayName": "Categoria",
-                    "fieldName": "transacoes__categoria"
-                  },
-                  {
-                    "displayName": "Subcategoria",
-                    "fieldName": "transacoes__subcategoria"
-                  },
-                  {
-                    "displayName": "Conta",
-                    "fieldName": "transacoes__conta"
-                  },
-                  {
-                    "displayName": "Cartão",
-                    "fieldName": "transacoes__cartao"
-                  },
-                  {
-                    "displayName": "Situação",
-                    "fieldName": "transacoes__situacao"
-                  },
-                  {
-                    "displayName": "Valor",
-                    "fieldName": "transacoes__valor_abs",
-                    "format": {
-                      "abbreviation": "none",
-                      "currencyCode": "BRL",
-                      "decimalPlaces": {
-                        "places": 2,
-                        "type": "exact"
-                      },
-                      "hideGroupSeparator": false,
-                      "type": "number-currency"
-                    }
-                  }
-                ],
-                "rowOrder": [
-                  {
-                    "by": "column",
-                    "field": {
-                      "index": 0
-                    }
-                  }
-                ]
-              },
-              "rowsPerPage": 20,
-              "version": 2,
-              "widgetType": "table"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 0,
-            "y": 2
-          },
-          "widget": {
-            "name": "total-de-receitas",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "SUM(`main_kpis`.`total_receitas`)",
-                      "name": "sum(main_kpis__total_receitas)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "sum(main_kpis__total_receitas)",
-                  "format": {
-                    "abbreviation": "none",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-plain"
-                  },
-                  "style": {
-                    "foreground": {
-                      "position": 3,
-                      "themeColorType": "visualizationColors"
-                    }
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Receitas"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 0,
-            "y": 4
-          },
-          "widget": {
-            "name": "a762fbca",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "SUM(`main_kpis`.`total_despesas`)",
-                      "name": "sum(main_kpis__total_despesas)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "sum(main_kpis__total_despesas)",
-                  "format": {
-                    "abbreviation": "none",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-plain"
-                  },
-                  "style": {
-                    "foreground": {
-                      "position": 4,
-                      "themeColorType": "visualizationColors"
-                    }
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Despesas"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 2,
-            "y": 3
-          },
-          "widget": {
-            "name": "893d5bf7",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "SUM(`main_kpis`.`performance_mes`)",
-                      "name": "sum(main_kpis__performance_mes)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "sum(main_kpis__performance_mes)",
-                  "format": {
-                    "abbreviation": "none",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-plain"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0"
-                          },
-                          "operator": ">="
-                        },
-                        "foreground": "#00A972"
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0"
-                          },
-                          "operator": "<"
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        }
-                      },
-                      {
-                        "condition": {
-                          "operator": ">="
-                        },
-                        "foreground": "#00A972"
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Resultado"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 5,
-            "y": 1
-          },
-          "widget": {
-            "name": "compras-parceladas",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "MAX(`goal_kpi`.`realizado`)",
-                      "name": "max(goal_kpi__realizado)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`categorias`.`agrupador` IN ('Compras parceladas')"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "max(goal_kpi__realizado)",
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 0,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": "<="
-                        },
-                        "foreground": "#00A972"
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": ">"
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "<span style=\"font-size: 18px;\">% Compras Parceladas</span>"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 5,
-            "y": 3
-          },
-          "widget": {
-            "name": "9b1518e0",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "MAX(`goal_kpi`.`realizado`)",
-                      "name": "max(goal_kpi__realizado)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`categorias`.`agrupador` IN ('Estilo de Vida')"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "max(goal_kpi__realizado)",
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 0,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.7"
-                          },
-                          "operator": "<="
-                        },
-                        "foreground": "#00A972"
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.8"
-                          },
-                          "operator": "<="
-                        },
-                        "foreground": {
-                          "position": 2,
-                          "themeColorType": "visualizationColors"
-                        }
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.8"
-                          },
-                          "operator": ">"
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        },
-                        "textDecoration": "underline"
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "<span style=\"font-size:18px\">% Estilo de Vida</span>"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 5,
-            "y": 5
-          },
-          "widget": {
-            "name": "5387c21e",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "MAX(`goal_kpi`.`realizado`)",
-                      "name": "max(goal_kpi__realizado)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`categorias`.`agrupador` IN ('Viver o depois')"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "max(goal_kpi__realizado)",
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 0,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": "<"
-                        },
-                        "foreground": {
-                          "position": 8,
-                          "themeColorType": "visualizationColors"
-                        }
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": ">="
-                        },
-                        "foreground": "#00A972"
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "<span style=\"font-size:18px\">% Viver o Depois</span>"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 8,
-            "y": 4
-          },
-          "widget": {
-            "name": "fea4e4c2",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "MAX(`goal_kpi`.`realizado`)",
-                      "name": "max(goal_kpi__realizado)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`categorias`.`agrupador` IN ('Sangramento')"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "max(goal_kpi__realizado)",
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0"
-                          },
-                          "operator": ">="
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        }
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.2"
-                          },
-                          "operator": ">="
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        },
-                        "textDecoration": "underline"
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "<span style=\"font-size:18px\">% Sangramento</span>"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 2,
-            "width": 2,
-            "x": 8,
-            "y": 2
-          },
-          "widget": {
-            "name": "3c3af82e",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "MAX(`goal_kpi`.`realizado`)",
-                      "name": "max(goal_kpi__realizado)"
-                    }
-                  ],
-                  "filters": [
-                    {
-                      "expression": "`categorias`.`agrupador` IN ('Viver o agora')"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "value": {
-                  "fieldName": "max(goal_kpi__realizado)",
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 0,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "style": {
-                    "rules": [
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": "<="
-                        },
-                        "foreground": "#00A972"
-                      },
-                      {
-                        "condition": {
-                          "operand": {
-                            "type": "data-value",
-                            "value": "0.1"
-                          },
-                          "operator": ">"
-                        },
-                        "foreground": {
-                          "position": 4,
-                          "themeColorType": "visualizationColors"
-                        }
-                      }
-                    ]
-                  }
-                }
-              },
-              "frame": {
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "<span style=\"font-size:18px\">% Viver o Agora</span>"
-                }
-              },
-              "version": 2,
-              "widgetType": "counter"
-            }
-          }
-        }
-      ],
-      "layoutVersion": "GRID_V1",
-      "name": "98403ea9",
-      "pageType": "PAGE_TYPE_CANVAS"
-    },
-    {
-      "displayName": "Reunião de Controle v2",
       "layout": [
         {
           "position": {
@@ -1824,34 +534,33 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`categoria`",
-                      "name": "categoria"
+                      "expression": "`categorias`.`categoria`",
+                      "name": "categorias__categoria"
                     },
                     {
-                      "expression": "SUM(`orcamento`)",
-                      "name": "sum(orcamento)"
+                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "name": "sum(control_budget__orcamento)"
                     },
                     {
-                      "expression": "SUM(`despesas`)",
-                      "name": "sum(despesas)"
+                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "name": "sum(control_budget__despesas)"
                     },
                     {
-                      "expression": "SUM(`saldo_orcamento`)",
-                      "name": "sum(saldo_orcamento)"
+                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "name": "sum(control_budget__saldo_orcamento)"
                     },
                     {
-                      "expression": "SUM(`prc_receitas`)",
-                      "name": "sum(prc_receitas)"
+                      "expression": "SUM(`control_budget`.`prc_receitas`)",
+                      "name": "sum(control_budget__prc_receitas)"
                     }
                   ],
                   "orders": [
                     {
                       "direction": "DESC",
-                      "expression": "SUM(`despesas`)"
+                      "expression": "SUM(`control_budget`.`despesas`)"
                     }
                   ]
                 }
@@ -1868,11 +577,11 @@
                 "columns": [
                   {
                     "displayName": "Categoria",
-                    "fieldName": "categoria"
+                    "fieldName": "categorias__categoria"
                   },
                   {
                     "displayName": "Orçamento",
-                    "fieldName": "sum(orcamento)",
+                    "fieldName": "sum(control_budget__orcamento)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -1886,7 +595,7 @@
                   },
                   {
                     "displayName": "Despesas",
-                    "fieldName": "sum(despesas)",
+                    "fieldName": "sum(control_budget__despesas)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -1900,7 +609,7 @@
                   },
                   {
                     "displayName": "Saldo orçamento",
-                    "fieldName": "sum(saldo_orcamento)",
+                    "fieldName": "sum(control_budget__saldo_orcamento)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -1914,7 +623,7 @@
                   },
                   {
                     "displayName": "% Receitas",
-                    "fieldName": "sum(prc_receitas)",
+                    "fieldName": "sum(control_budget__prc_receitas)",
                     "format": {
                       "decimalPlaces": {
                         "places": 1,
@@ -1952,34 +661,33 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "`subcategoria`",
-                      "name": "subcategoria"
+                      "expression": "`categorias`.`subcategoria`",
+                      "name": "categorias__subcategoria"
                     },
                     {
-                      "expression": "SUM(`orcamento`)",
-                      "name": "sum(orcamento)"
+                      "expression": "SUM(`control_budget`.`orcamento`)",
+                      "name": "sum(control_budget__orcamento)"
                     },
                     {
-                      "expression": "SUM(`despesas`)",
-                      "name": "sum(despesas)"
+                      "expression": "SUM(`control_budget`.`despesas`)",
+                      "name": "sum(control_budget__despesas)"
                     },
                     {
-                      "expression": "SUM(`saldo_orcamento`)",
-                      "name": "sum(saldo_orcamento)"
+                      "expression": "SUM(`control_budget`.`saldo_orcamento`)",
+                      "name": "sum(control_budget__saldo_orcamento)"
                     },
                     {
-                      "expression": "SUM(`prc_receitas`)",
-                      "name": "sum(prc_receitas)"
+                      "expression": "SUM(`control_budget`.`prc_receitas`)",
+                      "name": "sum(control_budget__prc_receitas)"
                     }
                   ],
                   "orders": [
                     {
                       "direction": "DESC",
-                      "expression": "SUM(`despesas`)"
+                      "expression": "SUM(`control_budget`.`despesas`)"
                     }
                   ]
                 }
@@ -1996,11 +704,11 @@
                 "columns": [
                   {
                     "displayName": "Subcategoria",
-                    "fieldName": "subcategoria"
+                    "fieldName": "categorias__subcategoria"
                   },
                   {
                     "displayName": "Orçamento",
-                    "fieldName": "sum(orcamento)",
+                    "fieldName": "sum(control_budget__orcamento)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -2014,7 +722,7 @@
                   },
                   {
                     "displayName": "Despesas",
-                    "fieldName": "sum(despesas)",
+                    "fieldName": "sum(control_budget__despesas)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -2028,7 +736,7 @@
                   },
                   {
                     "displayName": "Saldo orçamento",
-                    "fieldName": "sum(saldo_orcamento)",
+                    "fieldName": "sum(control_budget__saldo_orcamento)",
                     "format": {
                       "abbreviation": "none",
                       "currencyCode": "BRL",
@@ -2042,7 +750,7 @@
                   },
                   {
                     "displayName": "% Receitas",
-                    "fieldName": "sum(prc_receitas)",
+                    "fieldName": "sum(control_budget__prc_receitas)",
                     "format": {
                       "decimalPlaces": {
                         "places": 1,
@@ -3850,20 +2558,6 @@
         {
           "cardinality": "CARDINALITY_ONE_TO_MANY",
           "from": "month__calendar",
-          "name": "month__calendar_budget_planning",
-          "on": "`month__calendar`.`sk_data` = `budget_planning`.`ano_mes`",
-          "to": "budget_planning"
-        },
-        {
-          "cardinality": "CARDINALITY_ONE_TO_MANY",
-          "from": "categorias",
-          "name": "categorias_budget_planning",
-          "on": "`categorias`.`agrupador` = `budget_planning`.`agrupador`\r\nand `categorias`.`categoria` = `budget_planning`.`categoria`\r\nand `categorias`.`subcategoria` = `budget_planning`.`subcategoria`",
-          "to": "budget_planning"
-        },
-        {
-          "cardinality": "CARDINALITY_ONE_TO_MANY",
-          "from": "month__calendar",
           "name": "month__calendar_transacoes",
           "on": "`month__calendar`.`sk_data` = `transacoes`.`data_transacao`",
           "to": "transacoes"
@@ -3899,20 +2593,6 @@
         {
           "cardinality": "CARDINALITY_ONE_TO_MANY",
           "from": "categorias",
-          "name": "categorias_goal_kpi",
-          "on": "`categorias`.`agrupador` = `goal_kpi`.`agrupador`",
-          "to": "goal_kpi"
-        },
-        {
-          "cardinality": "CARDINALITY_ONE_TO_MANY",
-          "from": "month__calendar",
-          "name": "month__calendar_goal_kpi",
-          "on": "`month__calendar`.`sk_data` = `goal_kpi`.`ano_mes`",
-          "to": "goal_kpi"
-        },
-        {
-          "cardinality": "CARDINALITY_ONE_TO_MANY",
-          "from": "categorias",
           "name": "categorias_yearly_balance",
           "on": "`categorias`.`agrupador` = `yearly_balance`.`agrupador`\r\nand `categorias`.`categoria` = `yearly_balance`.`categoria`",
           "to": "yearly_balance"
@@ -3923,6 +2603,13 @@
           "name": "month__calendar_yearly_balance",
           "on": "`month__calendar`.`sk_data` = `yearly_balance`.`ano`",
           "to": "yearly_balance"
+        },
+        {
+          "cardinality": "CARDINALITY_ONE_TO_MANY",
+          "from": "categorias",
+          "name": "categorias_control_budget",
+          "on": "`categorias`.`agrupador` = `control_budget`.`agrupador`\r\nand `categorias`.`categoria` = `control_budget`.`categoria`\r\nand `categorias`.`subcategoria` = `control_budget`.`subcategoria`",
+          "to": "control_budget"
         }
       ],
       "sources": [
@@ -3955,10 +2642,6 @@
           "name": "budget_balance"
         },
         {
-          "datasetName": "67af2133",
-          "name": "budget_planning"
-        },
-        {
           "datasetName": "1300597b",
           "name": "categorias"
         },
@@ -3971,12 +2654,12 @@
           "name": "main_kpis"
         },
         {
-          "datasetName": "c4b6aed9",
-          "name": "goal_kpi"
-        },
-        {
           "datasetName": "7550afda",
           "name": "yearly_balance"
+        },
+        {
+          "datasetName": "c0b1d9e7",
+          "name": "control_budget"
         }
       ]
     }
