@@ -1081,6 +1081,352 @@
       "pageType": "PAGE_TYPE_CANVAS"
     },
     {
+      "displayName": "Fluxos de Caixa",
+      "layout": [
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 0,
+            "y": 1
+          },
+          "widget": {
+            "name": "8227aa3c",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"MONTH\", `year__calendar`.`sk_data`)",
+                      "name": "monthly(year__calendar__sk_data)"
+                    },
+                    {
+                      "expression": "SUM(`main_kpis`.`prc_prj_estilo_vida`)",
+                      "name": "sum(main_kpis__prc_prj_estilo_vida)"
+                    },
+                    {
+                      "expression": "SUM(`main_kpis`.`prc_parcelas`)",
+                      "name": "sum(main_kpis__prc_parcelas)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "label": {
+                  "show": true
+                },
+                "x": {
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "fieldName": "monthly(year__calendar__sk_data)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "hideGrid": true,
+                    "hideTitle": true
+                  },
+                  "fields": [
+                    {
+                      "displayName": "% Estilo de Vida",
+                      "fieldName": "sum(main_kpis__prc_prj_estilo_vida)"
+                    },
+                    {
+                      "displayName": "% Parcelas",
+                      "fieldName": "sum(main_kpis__prc_parcelas)"
+                    }
+                  ],
+                  "format": {
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-percent"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 6,
+            "width": 6,
+            "x": 6,
+            "y": 1
+          },
+          "widget": {
+            "name": "f1687a89",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"MONTH\", `year__calendar`.`sk_data`)",
+                      "name": "monthly(year__calendar__sk_data)"
+                    },
+                    {
+                      "expression": "SUM(`daily_cashflow`.`juros_projetado`)",
+                      "name": "sum(daily_cashflow__juros_projetado)"
+                    },
+                    {
+                      "expression": "SUM(`main_kpis`.`orcado_juros`)",
+                      "name": "sum(main_kpis__orcado_juros)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "label": {
+                  "show": true
+                },
+                "x": {
+                  "axis": {
+                    "hideTitle": true
+                  },
+                  "fieldName": "monthly(year__calendar__sk_data)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "hideGrid": true,
+                    "hideTitle": true
+                  },
+                  "fields": [
+                    {
+                      "displayName": "Projeção Juros",
+                      "fieldName": "sum(daily_cashflow__juros_projetado)"
+                    },
+                    {
+                      "displayName": "Orçamento Juros",
+                      "fieldName": "sum(main_kpis__orcado_juros)"
+                    }
+                  ],
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "BRL",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "mark": {
+                "linePatterns": [
+                  "dashed"
+                ],
+                "size": -0.5
+              },
+              "version": 3,
+              "widgetType": "line"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 1,
+            "width": 2,
+            "x": 5,
+            "y": 0
+          },
+          "widget": {
+            "name": "ano_fluxos_caixa",
+            "queries": [
+              {
+                "name": "603ddc86_yearly(sk_data)",
+                "query": {
+                  "datasetName": "603ddc86",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
+                      "name": "yearly(sk_data)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(sk_data)_associativity"
+                    }
+                  ]
+                }
+              },
+              {
+                "name": "6bacba83_yearly(sk_data)",
+                "query": {
+                  "datasetName": "6bacba83",
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
+                      "name": "yearly(sk_data)"
+                    },
+                    {
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
+                      "name": "yearly(sk_data)_associativity"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "encodings": {
+                "fields": [
+                  {
+                    "displayName": "YEARLY(sk_data)",
+                    "fieldName": "yearly(sk_data)",
+                    "queryName": "603ddc86_yearly(sk_data)"
+                  },
+                  {
+                    "displayName": "YEARLY(sk_data)",
+                    "fieldName": "yearly(sk_data)",
+                    "queryName": "6bacba83_yearly(sk_data)"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Ano"
+                }
+              },
+              "selection": {
+                "defaultSelection": {
+                  "values": {
+                    "dataType": "DATETIME",
+                    "values": [
+                      {
+                        "value": "now/y"
+                      }
+                    ]
+                  }
+                }
+              },
+              "version": 2,
+              "widgetType": "filter-date-picker"
+            }
+          }
+        },
+        {
+          "position": {
+            "height": 5,
+            "width": 12,
+            "x": 0,
+            "y": 7
+          },
+          "widget": {
+            "name": "fluxo-diario-realizado-projetado",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "disaggregated": false,
+                  "fields": [
+                    {
+                      "expression": "DATE_TRUNC(\"DAY\", `month__calendar`.`sk_data`)",
+                      "name": "daily(month__calendar__sk_data)"
+                    },
+                    {
+                      "expression": "SUM(`daily_cashflow`.`fluxo_de_caixa`)",
+                      "name": "sum(daily_cashflow__fluxo_de_caixa)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "data": {
+                "queryName": "main_query"
+              },
+              "encodings": {
+                "label": {
+                  "show": false
+                },
+                "x": {
+                  "axis": {
+                    "hideGrid": false,
+                    "hideTitle": true
+                  },
+                  "fieldName": "daily(month__calendar__sk_data)",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "axis": {
+                    "hideGrid": true,
+                    "hideLabels": true,
+                    "hideTitle": true
+                  },
+                  "fieldName": "sum(daily_cashflow__fluxo_de_caixa)",
+                  "format": {
+                    "abbreviation": "compact",
+                    "currencyCode": "BRL",
+                    "decimalPlaces": {
+                      "places": 2,
+                      "type": "max"
+                    },
+                    "significantFigures": {
+                      "figures": 3,
+                      "type": "max"
+                    },
+                    "type": "number-currency"
+                  },
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "frame": {
+                "showDescription": false,
+                "showTitle": true,
+                "title": {
+                  "fields": [],
+                  "value": "Fluxo Diário Realizado + Projetado"
+                }
+              },
+              "mark": {
+                "lineShape": "smooth"
+              },
+              "version": 3,
+              "widgetType": "area"
+            }
+          }
+        }
+      ],
+      "layoutVersion": "GRID_V1",
+      "name": "2ee1203f",
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
       "displayName": "Reunião de Controle Anual",
       "layout": [
         {
@@ -1799,7 +2145,7 @@
           "position": {
             "height": 1,
             "width": 2,
-            "x": 3,
+            "x": 2,
             "y": 0
           },
           "widget": {
@@ -1861,7 +2207,7 @@
           "position": {
             "height": 1,
             "width": 2,
-            "x": 5,
+            "x": 6,
             "y": 0
           },
           "widget": {
@@ -1911,7 +2257,7 @@
           "position": {
             "height": 1,
             "width": 2,
-            "x": 7,
+            "x": 8,
             "y": 0
           },
           "widget": {
@@ -2035,186 +2381,11 @@
                 }
               },
               "jsonSpec": {
-                "spec": "{\"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\", \"width\": \"container\", \"height\": \"container\", \"autosize\": {\"type\": \"fit\", \"contains\": \"padding\"}, \"data\": {\"name\": \"databricks_query\"}, \"transform\": [{\"calculate\": \"toNumber(datum.mes_num) - 1\", \"as\": \"mes\"}, {\"calculate\": \"toNumber(datum.orcamento)\", \"as\": \"orcamento\"}, {\"calculate\": \"toNumber(datum.realizado)\", \"as\": \"realizado\"}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_ag\"}], \"groupby\": [\"agrupador\"]}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_cat\"}], \"groupby\": [\"agrupador\", \"categoria\"]}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_sub\"}], \"groupby\": [\"agrupador\", \"categoria\", \"subcategoria\"]}, {\"calculate\": \"0\", \"as\": \"n0\"}, {\"calculate\": \"1\", \"as\": \"n1\"}, {\"calculate\": \"2\", \"as\": \"n2\"}, {\"calculate\": \"3\", \"as\": \"n3\"}, {\"fold\": [\"n0\", \"n1\", \"n2\", \"n3\"], \"as\": [\"k\", \"nivel\"]}, {\"filter\": \"!(datum.nivel == 2 && datum.categoria == datum.agrupador) && !(datum.nivel == 3 && datum.subcategoria == datum.categoria)\"}, {\"calculate\": \"datum.nivel == 0 ? 'Total despesas' : datum.nivel == 1 ? datum.agrupador : datum.nivel == 2 ? datum.categoria : datum.subcategoria\", \"as\": \"rotulo\"}, {\"calculate\": \"datum.nivel == 0 ? 1e15 : datum.t_ag\", \"as\": \"o1\"}, {\"calculate\": \"datum.nivel == 0 ? '' : datum.agrupador\", \"as\": \"o1b\"}, {\"calculate\": \"datum.nivel <= 1 ? 1e15 : datum.t_cat\", \"as\": \"o2\"}, {\"calculate\": \"datum.nivel <= 1 ? '' : datum.categoria\", \"as\": \"o2b\"}, {\"calculate\": \"datum.nivel <= 2 ? 1e15 : datum.t_sub\", \"as\": \"o3\"}, {\"calculate\": \"datum.nivel <= 2 ? '' : datum.subcategoria\", \"as\": \"o3b\"}, {\"aggregate\": [{\"op\": \"sum\", \"field\": \"orcamento\", \"as\": \"orcamento\"}, {\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"realizado\"}], \"groupby\": [\"nivel\", \"rotulo\", \"mes\", \"o1\", \"o1b\", \"o2\", \"o2b\", \"o3\", \"o3b\"]}, {\"window\": [{\"op\": \"dense_rank\", \"as\": \"linha\"}], \"sort\": [{\"field\": \"o1\", \"order\": \"descending\"}, {\"field\": \"o1b\"}, {\"field\": \"o2\", \"order\": \"descending\"}, {\"field\": \"o2b\"}, {\"field\": \"o3\", \"order\": \"descending\"}, {\"field\": \"o3b\"}]}, {\"calculate\": \"datum.linha - 0.5\", \"as\": \"y0\"}, {\"calculate\": \"datum.linha + 0.5\", \"as\": \"y1\"}, {\"calculate\": \"3.6 + 2 * datum.mes\", \"as\": \"x_ini\"}, {\"calculate\": \"3.6 + 2 * datum.mes + 0.5\", \"as\": \"x_orc\"}, {\"calculate\": \"3.6 + 2 * datum.mes + 1.5\", \"as\": \"x_real\"}, {\"calculate\": \"3.6 + 2 * datum.mes + 1.06\", \"as\": \"x_real0\"}, {\"calculate\": \"3.6 + 2 * datum.mes + 1.94\", \"as\": \"x_real1\"}, {\"calculate\": \"3.6 + 2 * datum.mes + 2\", \"as\": \"x_fim\"}, {\"calculate\": \"['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][datum.mes]\", \"as\": \"mes_nome\"}, {\"calculate\": \"datum.orcamento > 0 ? datum.realizado / datum.orcamento : null\", \"as\": \"pct\"}, {\"calculate\": \"datum.orcamento - datum.realizado\", \"as\": \"saldo\"}, {\"calculate\": \"datum.nivel == 3 && datum.orcamento > 0 ? (datum.realizado > datum.orcamento ? 'estouro' : datum.realizado >= 0.8 * datum.orcamento ? 'alerta' : 'ok') : 'na'\", \"as\": \"status\"}, {\"calculate\": \"datum.nivel <= 1 ? 0.12 : datum.nivel == 2 ? 0.32 : 0.55\", \"as\": \"x_rotulo\"}], \"layer\": [{\"transform\": [{\"filter\": \"datum.nivel == 0\"}, {\"filter\": \"datum.mes == 0 || true\"}, {\"aggregate\": [{\"op\": \"min\", \"field\": \"y0\", \"as\": \"y0\"}, {\"op\": \"max\", \"field\": \"y1\", \"as\": \"y1\"}], \"groupby\": [\"linha\"]}], \"mark\": {\"type\": \"rect\", \"color\": \"#2A3642\"}, \"encoding\": {\"x\": {\"datum\": 0, \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}, \"axis\": null}, \"x2\": {\"datum\": 27.6}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 1\"}, {\"filter\": \"datum.mes == 0 || true\"}, {\"aggregate\": [{\"op\": \"min\", \"field\": \"y0\", \"as\": \"y0\"}, {\"op\": \"max\", \"field\": \"y1\", \"as\": \"y1\"}], \"groupby\": [\"linha\"]}], \"mark\": {\"type\": \"rect\", \"color\": \"#1E2830\"}, \"encoding\": {\"x\": {\"datum\": 0, \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}, \"axis\": null}, \"x2\": {\"datum\": 27.6}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"data\": {\"values\": [{\"x\": 3.6}, {\"x\": 5.6}, {\"x\": 7.6}, {\"x\": 9.6}, {\"x\": 11.6}, {\"x\": 13.6}, {\"x\": 15.6}, {\"x\": 17.6}, {\"x\": 19.6}, {\"x\": 21.6}, {\"x\": 23.6}, {\"x\": 25.6}, {\"x\": 27.6}]}, \"mark\": {\"type\": \"rule\", \"color\": \"#3A4651\", \"strokeWidth\": 1}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}}}, {\"data\": {\"values\": [{\"x\": 4.6, \"t\": \"Jan\"}, {\"x\": 6.6, \"t\": \"Fev\"}, {\"x\": 8.6, \"t\": \"Mar\"}, {\"x\": 10.6, \"t\": \"Abr\"}, {\"x\": 12.6, \"t\": \"Mai\"}, {\"x\": 14.6, \"t\": \"Jun\"}, {\"x\": 16.6, \"t\": \"Jul\"}, {\"x\": 18.6, \"t\": \"Ago\"}, {\"x\": 20.6, \"t\": \"Set\"}, {\"x\": 22.6, \"t\": \"Out\"}, {\"x\": 24.6, \"t\": \"Nov\"}, {\"x\": 26.6, \"t\": \"Dez\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 14, \"fontWeight\": \"bold\", \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.95}, \"text\": {\"field\": \"t\"}}}, {\"data\": {\"values\": [{\"x\": 4.1, \"t\": \"Orçado\"}, {\"x\": 5.1, \"t\": \"Realizado\"}, {\"x\": 6.1, \"t\": \"Orçado\"}, {\"x\": 7.1, \"t\": \"Realizado\"}, {\"x\": 8.1, \"t\": \"Orçado\"}, {\"x\": 9.1, \"t\": \"Realizado\"}, {\"x\": 10.1, \"t\": \"Orçado\"}, {\"x\": 11.1, \"t\": \"Realizado\"}, {\"x\": 12.1, \"t\": \"Orçado\"}, {\"x\": 13.1, \"t\": \"Realizado\"}, {\"x\": 14.1, \"t\": \"Orçado\"}, {\"x\": 15.1, \"t\": \"Realizado\"}, {\"x\": 16.1, \"t\": \"Orçado\"}, {\"x\": 17.1, \"t\": \"Realizado\"}, {\"x\": 18.1, \"t\": \"Orçado\"}, {\"x\": 19.1, \"t\": \"Realizado\"}, {\"x\": 20.1, \"t\": \"Orçado\"}, {\"x\": 21.1, \"t\": \"Realizado\"}, {\"x\": 22.1, \"t\": \"Orçado\"}, {\"x\": 23.1, \"t\": \"Realizado\"}, {\"x\": 24.1, \"t\": \"Orçado\"}, {\"x\": 25.1, \"t\": \"Realizado\"}, {\"x\": 26.1, \"t\": \"Orçado\"}, {\"x\": 27.1, \"t\": \"Realizado\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 10, \"color\": \"#8A96A3\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.05}, \"text\": {\"field\": \"t\"}}}, {\"data\": {\"values\": [{\"x\": 0.2, \"y\": -2.0, \"c\": \"#D94848\", \"t\": \"Acima do orçado\"}, {\"x\": 0.2, \"y\": -1.4, \"c\": \"#F2B84B\", \"t\": \"80% ou mais do orçado\"}]}, \"mark\": {\"type\": \"square\", \"size\": 90, \"filled\": true, \"cornerRadius\": 2}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"y\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"color\": {\"field\": \"c\", \"type\": \"nominal\", \"scale\": null, \"legend\": null}}}, {\"data\": {\"values\": [{\"x\": 0.36, \"y\": -2.0, \"t\": \"Acima do orçado\"}, {\"x\": 0.36, \"y\": -1.4, \"t\": \"80% ou mais do orçado\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#E8ECF0\", \"align\": \"left\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"y\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"t\"}}}, {\"data\": {\"values\": [{\"x\": 0.12, \"t\": \"Agrupador / Categoria / Subcategoria\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"bold\", \"color\": \"#8A96A3\", \"align\": \"left\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.05}, \"text\": {\"field\": \"t\"}}}, {\"transform\": [{\"filter\": \"datum.status == 'estouro'\"}], \"mark\": {\"type\": \"rect\", \"color\": \"#D94848\", \"cornerRadius\": 3}, \"encoding\": {\"x\": {\"field\": \"x_real0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_real1\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.status == 'alerta'\"}], \"mark\": {\"type\": \"rect\", \"color\": \"#F2B84B\", \"fillOpacity\": 0.14, \"stroke\": \"#F2B84B\", \"strokeOpacity\": 0.6, \"strokeWidth\": 1, \"cornerRadius\": 3}, \"encoding\": {\"x\": {\"field\": \"x_real0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_real1\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.orcamento != 0 && datum.nivel <= 1\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#8A96A3\", \"fontWeight\": \"bold\"}, \"encoding\": {\"x\": {\"field\": \"x_orc\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"orcamento\", \"type\": \"quantitative\", \"format\": \",.0f\"}}}, {\"transform\": [{\"filter\": \"datum.orcamento != 0 && datum.nivel >= 2\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#8A96A3\", \"fontWeight\": \"normal\"}, \"encoding\": {\"x\": {\"field\": \"x_orc\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"orcamento\", \"type\": \"quantitative\", \"format\": \",.0f\"}}}, {\"transform\": [{\"filter\": \"datum.realizado != 0 && (datum.nivel <= 1 || datum.status == 'estouro')\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"bold\"}, \"encoding\": {\"x\": {\"field\": \"x_real\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"realizado\", \"type\": \"quantitative\", \"format\": \",.0f\"}, \"color\": {\"condition\": [{\"test\": \"datum.status == 'estouro'\", \"value\": \"#FFFFFF\"}, {\"test\": \"datum.status == 'alerta'\", \"value\": \"#F2B84B\"}], \"value\": \"#E8ECF0\"}}}, {\"transform\": [{\"filter\": \"datum.realizado != 0 && !(datum.nivel <= 1 || datum.status == 'estouro')\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"normal\"}, \"encoding\": {\"x\": {\"field\": \"x_real\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"realizado\", \"type\": \"quantitative\", \"format\": \",.0f\"}, \"color\": {\"condition\": [{\"test\": \"datum.status == 'estouro'\", \"value\": \"#FFFFFF\"}, {\"test\": \"datum.status == 'alerta'\", \"value\": \"#F2B84B\"}], \"value\": \"#E8ECF0\"}}}, {\"transform\": [{\"filter\": \"datum.nivel <= 1\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 13, \"fontWeight\": \"bold\", \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 2\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 12, \"fontWeight\": 600, \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 3\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 12, \"fontWeight\": \"normal\", \"color\": \"#C9D1D9\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"mark\": {\"type\": \"rect\", \"color\": \"#FFFFFF\", \"fillOpacity\": 0.001}, \"encoding\": {\"x\": {\"field\": \"x_ini\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 27.6], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_fim\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}, \"tooltip\": [{\"field\": \"rotulo\", \"title\": \"Linha\"}, {\"field\": \"mes_nome\", \"title\": \"Mês\"}, {\"field\": \"orcamento\", \"title\": \"Orçado (R$)\", \"format\": \",.2f\"}, {\"field\": \"realizado\", \"title\": \"Realizado (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct\", \"title\": \"% do orçado\", \"format\": \".1%\"}, {\"field\": \"saldo\", \"title\": \"Saldo (R$)\", \"format\": \",.2f\"}]}}], \"view\": {\"stroke\": null}, \"config\": {\"locale\": {\"number\": {\"decimal\": \",\", \"thousands\": \".\", \"grouping\": [3], \"currency\": [\"R$ \", \"\"]}}}}",
+                "spec": "{\"$schema\": \"https://vega.github.io/schema/vega-lite/v6.json\", \"width\": \"container\", \"height\": \"container\", \"autosize\": {\"type\": \"fit\", \"contains\": \"padding\"}, \"data\": {\"name\": \"databricks_query\"}, \"transform\": [{\"calculate\": \"toNumber(datum.mes_num) - 1\", \"as\": \"mes\"}, {\"calculate\": \"toNumber(datum.orcamento)\", \"as\": \"orcamento\"}, {\"calculate\": \"toNumber(datum.realizado)\", \"as\": \"realizado\"}, {\"window\": [{\"op\": \"dense_rank\", \"as\": \"col\"}], \"sort\": [{\"field\": \"mes\"}]}, {\"joinaggregate\": [{\"op\": \"max\", \"field\": \"col\", \"as\": \"ncol\"}]}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_ag\"}], \"groupby\": [\"agrupador\"]}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_cat\"}], \"groupby\": [\"agrupador\", \"categoria\"]}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"t_sub\"}], \"groupby\": [\"agrupador\", \"categoria\", \"subcategoria\"]}, {\"calculate\": \"0\", \"as\": \"n0\"}, {\"calculate\": \"1\", \"as\": \"n1\"}, {\"calculate\": \"2\", \"as\": \"n2\"}, {\"calculate\": \"3\", \"as\": \"n3\"}, {\"fold\": [\"n0\", \"n1\", \"n2\", \"n3\"], \"as\": [\"k\", \"nivel\"]}, {\"filter\": \"!(datum.nivel == 2 && datum.categoria == datum.agrupador) && !(datum.nivel == 3 && datum.subcategoria == datum.categoria)\"}, {\"calculate\": \"datum.nivel == 0 ? 'Total despesas' : datum.nivel == 1 ? datum.agrupador : datum.nivel == 2 ? datum.categoria : datum.subcategoria\", \"as\": \"rotulo\"}, {\"calculate\": \"datum.nivel == 0 ? 1e15 : datum.t_ag\", \"as\": \"o1\"}, {\"calculate\": \"datum.nivel == 0 ? '' : datum.agrupador\", \"as\": \"o1b\"}, {\"calculate\": \"datum.nivel <= 1 ? 1e15 : datum.t_cat\", \"as\": \"o2\"}, {\"calculate\": \"datum.nivel <= 1 ? '' : datum.categoria\", \"as\": \"o2b\"}, {\"calculate\": \"datum.nivel <= 2 ? 1e15 : datum.t_sub\", \"as\": \"o3\"}, {\"calculate\": \"datum.nivel <= 2 ? '' : datum.subcategoria\", \"as\": \"o3b\"}, {\"aggregate\": [{\"op\": \"sum\", \"field\": \"orcamento\", \"as\": \"orcamento\"}, {\"op\": \"sum\", \"field\": \"realizado\", \"as\": \"realizado\"}], \"groupby\": [\"nivel\", \"rotulo\", \"mes\", \"col\", \"ncol\", \"o1\", \"o1b\", \"o2\", \"o2b\", \"o3\", \"o3b\"]}, {\"window\": [{\"op\": \"dense_rank\", \"as\": \"linha\"}], \"sort\": [{\"field\": \"o1\", \"order\": \"descending\"}, {\"field\": \"o1b\"}, {\"field\": \"o2\", \"order\": \"descending\"}, {\"field\": \"o2b\"}, {\"field\": \"o3\", \"order\": \"descending\"}, {\"field\": \"o3b\"}]}, {\"calculate\": \"datum.linha - 0.5\", \"as\": \"y0\"}, {\"calculate\": \"datum.linha + 0.5\", \"as\": \"y1\"}, {\"calculate\": \"(1 - 0.1333) / datum.ncol\", \"as\": \"cw\"}, {\"calculate\": \"0.1333 + (datum.col - 1) * datum.cw\", \"as\": \"x_ini\"}, {\"calculate\": \"datum.x_ini + 0.25 * datum.cw\", \"as\": \"x_orc\"}, {\"calculate\": \"datum.x_ini + 0.75 * datum.cw\", \"as\": \"x_real\"}, {\"calculate\": \"datum.x_ini + 0.53 * datum.cw\", \"as\": \"x_real0\"}, {\"calculate\": \"datum.x_ini + 0.97 * datum.cw\", \"as\": \"x_real1\"}, {\"calculate\": \"datum.x_ini + datum.cw\", \"as\": \"x_fim\"}, {\"calculate\": \"['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'][datum.mes]\", \"as\": \"mes_nome\"}, {\"calculate\": \"datum.orcamento > 0 ? datum.realizado / datum.orcamento : null\", \"as\": \"pct\"}, {\"calculate\": \"datum.orcamento - datum.realizado\", \"as\": \"saldo\"}, {\"calculate\": \"datum.nivel == 3 && datum.orcamento > 0 ? (datum.realizado > datum.orcamento ? 'estouro' : datum.realizado >= 0.8 * datum.orcamento ? 'alerta' : 'ok') : 'na'\", \"as\": \"status\"}, {\"calculate\": \"datum.nivel <= 1 ? 0.0045 : datum.nivel == 2 ? 0.012 : 0.0205\", \"as\": \"x_rotulo\"}], \"layer\": [{\"transform\": [{\"filter\": \"datum.nivel == 0\"}, {\"aggregate\": [{\"op\": \"min\", \"field\": \"y0\", \"as\": \"y0\"}, {\"op\": \"max\", \"field\": \"y1\", \"as\": \"y1\"}], \"groupby\": [\"linha\"]}], \"mark\": {\"type\": \"rect\", \"color\": \"#2A3642\"}, \"encoding\": {\"x\": {\"datum\": 0, \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}, \"axis\": null}, \"x2\": {\"datum\": 1}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 1\"}, {\"aggregate\": [{\"op\": \"min\", \"field\": \"y0\", \"as\": \"y0\"}, {\"op\": \"max\", \"field\": \"y1\", \"as\": \"y1\"}], \"groupby\": [\"linha\"]}], \"mark\": {\"type\": \"rect\", \"color\": \"#1E2830\"}, \"encoding\": {\"x\": {\"datum\": 0, \"type\": \"quantitative\", \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}, \"axis\": null}, \"x2\": {\"datum\": 1}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"aggregate\": [], \"groupby\": [\"mes\", \"mes_nome\", \"x_ini\", \"x_orc\", \"x_real\", \"x_fim\"]}], \"mark\": {\"type\": \"rule\", \"color\": \"#3A4651\", \"strokeWidth\": 1}, \"encoding\": {\"x\": {\"field\": \"x_ini\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}}}, {\"transform\": [{\"aggregate\": [], \"groupby\": [\"mes\", \"mes_nome\", \"x_ini\", \"x_orc\", \"x_real\", \"x_fim\"]}], \"mark\": {\"type\": \"rule\", \"color\": \"#3A4651\", \"strokeWidth\": 1}, \"encoding\": {\"x\": {\"field\": \"x_fim\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}}}, {\"transform\": [{\"aggregate\": [], \"groupby\": [\"mes\", \"mes_nome\", \"x_ini\", \"x_orc\", \"x_real\", \"x_fim\"]}, {\"calculate\": \"(datum.x_ini + datum.x_fim) / 2\", \"as\": \"x_meio\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 14, \"fontWeight\": \"bold\", \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x_meio\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.95}, \"text\": {\"field\": \"mes_nome\"}}}, {\"transform\": [{\"aggregate\": [], \"groupby\": [\"mes\", \"mes_nome\", \"x_ini\", \"x_orc\", \"x_real\", \"x_fim\"]}], \"mark\": {\"type\": \"text\", \"fontSize\": 10, \"color\": \"#8A96A3\"}, \"encoding\": {\"x\": {\"field\": \"x_orc\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.05}, \"text\": {\"value\": \"Orçado\"}}}, {\"transform\": [{\"aggregate\": [], \"groupby\": [\"mes\", \"mes_nome\", \"x_ini\", \"x_orc\", \"x_real\", \"x_fim\"]}], \"mark\": {\"type\": \"text\", \"fontSize\": 10, \"color\": \"#8A96A3\"}, \"encoding\": {\"x\": {\"field\": \"x_real\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.05}, \"text\": {\"value\": \"Realizado\"}}}, {\"data\": {\"values\": [{\"x\": 0.0075, \"y\": -2.0, \"c\": \"#D94848\", \"t\": \"Acima do orçado\"}, {\"x\": 0.0075, \"y\": -1.4, \"c\": \"#F2B84B\", \"t\": \"80% ou mais do orçado\"}]}, \"mark\": {\"type\": \"square\", \"size\": 90, \"filled\": true, \"cornerRadius\": 2}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"y\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"color\": {\"field\": \"c\", \"type\": \"nominal\", \"scale\": null, \"legend\": null}}}, {\"data\": {\"values\": [{\"x\": 0.0135, \"y\": -2.0, \"t\": \"Acima do orçado\"}, {\"x\": 0.0135, \"y\": -1.4, \"t\": \"80% ou mais do orçado\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#E8ECF0\", \"align\": \"left\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"y\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"t\"}}}, {\"data\": {\"values\": [{\"x\": 0.0045, \"t\": \"Agrupador / Categoria / Subcategoria\"}]}, \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"bold\", \"color\": \"#8A96A3\", \"align\": \"left\"}, \"encoding\": {\"x\": {\"field\": \"x\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}, \"datum\": -0.05}, \"text\": {\"field\": \"t\"}}}, {\"transform\": [{\"filter\": \"datum.status == 'estouro'\"}], \"mark\": {\"type\": \"rect\", \"color\": \"#D94848\", \"cornerRadius\": 3}, \"encoding\": {\"x\": {\"field\": \"x_real0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_real1\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.status == 'alerta'\"}], \"mark\": {\"type\": \"rect\", \"color\": \"#F2B84B\", \"fillOpacity\": 0.14, \"stroke\": \"#F2B84B\", \"strokeOpacity\": 0.6, \"strokeWidth\": 1, \"cornerRadius\": 3}, \"encoding\": {\"x\": {\"field\": \"x_real0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_real1\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}}}, {\"transform\": [{\"filter\": \"datum.orcamento != 0 && datum.nivel <= 1\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#8A96A3\", \"fontWeight\": \"bold\"}, \"encoding\": {\"x\": {\"field\": \"x_orc\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"orcamento\", \"type\": \"quantitative\", \"format\": \",.0f\"}}}, {\"transform\": [{\"filter\": \"datum.orcamento != 0 && datum.nivel >= 2\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"color\": \"#8A96A3\", \"fontWeight\": \"normal\"}, \"encoding\": {\"x\": {\"field\": \"x_orc\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"orcamento\", \"type\": \"quantitative\", \"format\": \",.0f\"}}}, {\"transform\": [{\"filter\": \"datum.realizado != 0 && (datum.nivel <= 1 || datum.status == 'estouro')\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"bold\"}, \"encoding\": {\"x\": {\"field\": \"x_real\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"realizado\", \"type\": \"quantitative\", \"format\": \",.0f\"}, \"color\": {\"condition\": [{\"test\": \"datum.status == 'estouro'\", \"value\": \"#FFFFFF\"}, {\"test\": \"datum.status == 'alerta'\", \"value\": \"#F2B84B\"}], \"value\": \"#E8ECF0\"}}}, {\"transform\": [{\"filter\": \"datum.realizado != 0 && !(datum.nivel <= 1 || datum.status == 'estouro')\"}], \"mark\": {\"type\": \"text\", \"fontSize\": 11, \"fontWeight\": \"normal\"}, \"encoding\": {\"x\": {\"field\": \"x_real\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"realizado\", \"type\": \"quantitative\", \"format\": \",.0f\"}, \"color\": {\"condition\": [{\"test\": \"datum.status == 'estouro'\", \"value\": \"#FFFFFF\"}, {\"test\": \"datum.status == 'alerta'\", \"value\": \"#F2B84B\"}], \"value\": \"#E8ECF0\"}}}, {\"transform\": [{\"filter\": \"datum.nivel <= 1\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 13, \"fontWeight\": \"bold\", \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 2\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 12, \"fontWeight\": 600, \"color\": \"#E8ECF0\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"transform\": [{\"filter\": \"datum.nivel == 3\"}, {\"aggregate\": [], \"groupby\": [\"linha\", \"rotulo\", \"nivel\", \"x_rotulo\"]}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"fontSize\": 12, \"fontWeight\": \"normal\", \"color\": \"#C9D1D9\"}, \"encoding\": {\"x\": {\"field\": \"x_rotulo\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"y\": {\"field\": \"linha\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"text\": {\"field\": \"rotulo\"}}}, {\"mark\": {\"type\": \"rect\", \"color\": \"#FFFFFF\", \"fillOpacity\": 0.001}, \"encoding\": {\"x\": {\"field\": \"x_ini\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"domain\": [0, 1], \"nice\": false, \"zero\": false}}, \"x2\": {\"field\": \"x_fim\"}, \"y\": {\"field\": \"y0\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"reverse\": true, \"nice\": false, \"zero\": false, \"domain\": {\"unionWith\": [-2.4]}}}, \"y2\": {\"field\": \"y1\"}, \"tooltip\": [{\"field\": \"rotulo\", \"title\": \"Linha\"}, {\"field\": \"mes_nome\", \"title\": \"Mês\"}, {\"field\": \"orcamento\", \"title\": \"Orçado (R$)\", \"format\": \",.2f\"}, {\"field\": \"realizado\", \"title\": \"Realizado (R$)\", \"format\": \",.2f\"}, {\"field\": \"pct\", \"title\": \"% do orçado\", \"format\": \".1%\"}, {\"field\": \"saldo\", \"title\": \"Saldo (R$)\", \"format\": \",.2f\"}]}}], \"view\": {\"stroke\": null}, \"config\": {\"locale\": {\"number\": {\"decimal\": \",\", \"thousands\": \".\", \"grouping\": [3], \"currency\": [\"R$ \", \"\"]}}}}",
                 "type": "vega-lite"
               },
               "version": 1,
               "widgetType": "custom-vega-viz"
-            }
-          }
-        }
-      ],
-      "name": "b4d2e6f8",
-      "pageType": "PAGE_TYPE_CANVAS"
-    },
-    {
-      "displayName": "Fluxos de Caixa",
-      "layout": [
-        {
-          "position": {
-            "height": 6,
-            "width": 6,
-            "x": 0,
-            "y": 1
-          },
-          "widget": {
-            "name": "8227aa3c",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "DATE_TRUNC(\"MONTH\", `year__calendar`.`sk_data`)",
-                      "name": "monthly(year__calendar__sk_data)"
-                    },
-                    {
-                      "expression": "SUM(`main_kpis`.`prc_prj_estilo_vida`)",
-                      "name": "sum(main_kpis__prc_prj_estilo_vida)"
-                    },
-                    {
-                      "expression": "SUM(`main_kpis`.`prc_parcelas`)",
-                      "name": "sum(main_kpis__prc_parcelas)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "label": {
-                  "show": true
-                },
-                "x": {
-                  "axis": {
-                    "hideTitle": true
-                  },
-                  "fieldName": "monthly(year__calendar__sk_data)",
-                  "scale": {
-                    "type": "temporal"
-                  }
-                },
-                "y": {
-                  "axis": {
-                    "hideGrid": true,
-                    "hideTitle": true
-                  },
-                  "fields": [
-                    {
-                      "displayName": "% Estilo de Vida",
-                      "fieldName": "sum(main_kpis__prc_prj_estilo_vida)"
-                    },
-                    {
-                      "displayName": "% Parcelas",
-                      "fieldName": "sum(main_kpis__prc_parcelas)"
-                    }
-                  ],
-                  "format": {
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-percent"
-                  },
-                  "scale": {
-                    "type": "quantitative"
-                  }
-                }
-              },
-              "version": 3,
-              "widgetType": "line"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 6,
-            "width": 6,
-            "x": 6,
-            "y": 1
-          },
-          "widget": {
-            "name": "f1687a89",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "DATE_TRUNC(\"MONTH\", `year__calendar`.`sk_data`)",
-                      "name": "monthly(year__calendar__sk_data)"
-                    },
-                    {
-                      "expression": "SUM(`daily_cashflow`.`juros_projetado`)",
-                      "name": "sum(daily_cashflow__juros_projetado)"
-                    },
-                    {
-                      "expression": "SUM(`main_kpis`.`orcado_juros`)",
-                      "name": "sum(main_kpis__orcado_juros)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "label": {
-                  "show": true
-                },
-                "x": {
-                  "axis": {
-                    "hideTitle": true
-                  },
-                  "fieldName": "monthly(year__calendar__sk_data)",
-                  "scale": {
-                    "type": "temporal"
-                  }
-                },
-                "y": {
-                  "axis": {
-                    "hideGrid": true,
-                    "hideTitle": true
-                  },
-                  "fields": [
-                    {
-                      "displayName": "Projeção Juros",
-                      "fieldName": "sum(daily_cashflow__juros_projetado)"
-                    },
-                    {
-                      "displayName": "Orçamento Juros",
-                      "fieldName": "sum(main_kpis__orcado_juros)"
-                    }
-                  ],
-                  "format": {
-                    "abbreviation": "compact",
-                    "currencyCode": "BRL",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "type": "number-currency"
-                  },
-                  "scale": {
-                    "type": "quantitative"
-                  }
-                }
-              },
-              "mark": {
-                "linePatterns": [
-                  "dashed"
-                ],
-                "size": -0.5
-              },
-              "version": 3,
-              "widgetType": "line"
             }
           }
         },
@@ -2222,42 +2393,25 @@
           "position": {
             "height": 1,
             "width": 2,
-            "x": 5,
+            "x": 4,
             "y": 0
           },
           "widget": {
-            "name": "ano_fluxos_caixa",
+            "name": "trimestre_acompanhamento_orcamento",
             "queries": [
               {
-                "name": "603ddc86_yearly(sk_data)",
+                "name": "c0b1d9e7_trimestre",
                 "query": {
-                  "datasetName": "603ddc86",
+                  "datasetName": "c0b1d9e7",
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
-                      "name": "yearly(sk_data)"
+                      "expression": "CONCAT('T', QUARTER(`ano_mes`))",
+                      "name": "trimestre"
                     },
                     {
                       "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "yearly(sk_data)_associativity"
-                    }
-                  ]
-                }
-              },
-              {
-                "name": "6bacba83_yearly(sk_data)",
-                "query": {
-                  "datasetName": "6bacba83",
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "DATE_TRUNC(\"YEAR\", `sk_data`)",
-                      "name": "yearly(sk_data)"
-                    },
-                    {
-                      "expression": "COUNT_IF(`associative_filter_predicate_group`)",
-                      "name": "yearly(sk_data)_associativity"
+                      "name": "trimestre_associativity"
                     }
                   ]
                 }
@@ -2267,14 +2421,9 @@
               "encodings": {
                 "fields": [
                   {
-                    "displayName": "YEARLY(sk_data)",
-                    "fieldName": "yearly(sk_data)",
-                    "queryName": "603ddc86_yearly(sk_data)"
-                  },
-                  {
-                    "displayName": "YEARLY(sk_data)",
-                    "fieldName": "yearly(sk_data)",
-                    "queryName": "6bacba83_yearly(sk_data)"
+                    "displayName": "trimestre",
+                    "fieldName": "trimestre",
+                    "queryName": "c0b1d9e7_trimestre"
                   }
                 ]
               },
@@ -2282,115 +2431,16 @@
                 "showTitle": true,
                 "title": {
                   "fields": [],
-                  "value": "Ano"
-                }
-              },
-              "selection": {
-                "defaultSelection": {
-                  "values": {
-                    "dataType": "DATETIME",
-                    "values": [
-                      {
-                        "value": "now/y"
-                      }
-                    ]
-                  }
+                  "value": "Trimestre"
                 }
               },
               "version": 2,
-              "widgetType": "filter-date-picker"
-            }
-          }
-        },
-        {
-          "position": {
-            "height": 5,
-            "width": 12,
-            "x": 0,
-            "y": 7
-          },
-          "widget": {
-            "name": "fluxo-diario-realizado-projetado",
-            "queries": [
-              {
-                "name": "main_query",
-                "query": {
-                  "disaggregated": false,
-                  "fields": [
-                    {
-                      "expression": "DATE_TRUNC(\"DAY\", `month__calendar`.`sk_data`)",
-                      "name": "daily(month__calendar__sk_data)"
-                    },
-                    {
-                      "expression": "SUM(`daily_cashflow`.`fluxo_de_caixa`)",
-                      "name": "sum(daily_cashflow__fluxo_de_caixa)"
-                    }
-                  ]
-                }
-              }
-            ],
-            "spec": {
-              "data": {
-                "queryName": "main_query"
-              },
-              "encodings": {
-                "label": {
-                  "show": false
-                },
-                "x": {
-                  "axis": {
-                    "hideGrid": false,
-                    "hideTitle": true
-                  },
-                  "fieldName": "daily(month__calendar__sk_data)",
-                  "scale": {
-                    "type": "temporal"
-                  }
-                },
-                "y": {
-                  "axis": {
-                    "hideGrid": true,
-                    "hideLabels": true,
-                    "hideTitle": true
-                  },
-                  "fieldName": "sum(daily_cashflow__fluxo_de_caixa)",
-                  "format": {
-                    "abbreviation": "compact",
-                    "currencyCode": "BRL",
-                    "decimalPlaces": {
-                      "places": 2,
-                      "type": "max"
-                    },
-                    "significantFigures": {
-                      "figures": 3,
-                      "type": "max"
-                    },
-                    "type": "number-currency"
-                  },
-                  "scale": {
-                    "type": "quantitative"
-                  }
-                }
-              },
-              "frame": {
-                "showDescription": false,
-                "showTitle": true,
-                "title": {
-                  "fields": [],
-                  "value": "Fluxo Diário Realizado + Projetado"
-                }
-              },
-              "mark": {
-                "lineShape": "smooth"
-              },
-              "version": 3,
-              "widgetType": "area"
+              "widgetType": "filter-multi-select"
             }
           }
         }
       ],
-      "layoutVersion": "GRID_V1",
-      "name": "2ee1203f",
+      "name": "b4d2e6f8",
       "pageType": "PAGE_TYPE_CANVAS"
     },
     {
