@@ -2406,7 +2406,7 @@
                   "disaggregated": false,
                   "fields": [
                     {
-                      "expression": "CONCAT('T', QUARTER(`ano_mes`))",
+                      "expression": "`trimestre`",
                       "name": "trimestre"
                     },
                     {

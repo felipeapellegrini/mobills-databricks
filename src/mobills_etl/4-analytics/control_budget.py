@@ -1,6 +1,6 @@
 from pyspark import pipelines as dp
 from pyspark.sql.window import Window
-from pyspark.sql.functions import coalesce, col, current_date, greatest, lit, nullif, sum, trunc, when
+from pyspark.sql.functions import coalesce, col, concat, current_date, greatest, lit, nullif, quarter, sum, trunc, when
 
 _TRANSACOES = "gold.transacoes"
 _ORCAMENTOS = "gold.orcamentos"
@@ -33,6 +33,7 @@ def _source():
     - prc_receitas_ano: despesas / receitas do ano inteiro; somável dentro do ano (página anual).
     - investimentos_mes: total de "Viver o depois" no mês, repetido em todas as linhas (como total_receitas_mes);
       não entra em nenhuma métrica de despesas, serve só para exibir a linha "Total investimentos".
+    - trimestre: "T1".."T4" a partir de ano_mes, para o filtro de trimestre do dashboard.
     """
     trs = spark.read.table(_TRANSACOES)
 
@@ -109,6 +110,7 @@ def _source():
         .join(total_receitas_ano, "ano", "left")
         .withColumn("prc_receitas_ano", col("despesas") / nullif(col("total_receitas_ano"), lit(0)))
         .drop("ano")
+        .withColumn("trimestre", concat(lit("T"), quarter("ano_mes")))
     )
 
 
